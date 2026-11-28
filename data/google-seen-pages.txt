@@ -242,3 +242,4 @@ annonces/utilitaires/la-creche
 auto/kia/sportage
 auto/ford/transit
 auto/volvo
+auto/jaguar/xe
