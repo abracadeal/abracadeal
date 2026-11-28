@@ -218,7 +218,7 @@ def pro_page(oid, p, kind, path, name, city, postal, items):
     elif kind == "immo":
         meta_desc = f"{name}, agence immobilière{where} : {count} à vendre et à louer sur Abracadeal. Photos, prix, surface et DPE sur chaque annonce."
     else:
-        meta_desc = f"{name}{where} : {count} en ligne sur Abracadeal."
+        meta_desc = f"{name}{where} : {count} en ligne sur Abracadeal. Photos, prix et description sur chaque annonce, contact direct avec le professionnel."
     logo = (p["logo_path"] if str(p.get("logo_path") or "").startswith("https://") else SHOWROOM + urllib.parse.quote(p["logo_path"])) if p.get("logo_path") else ""
     banner = (p["banner_path"] if str(p.get("banner_path") or "").startswith("https://") else SHOWROOM + urllib.parse.quote(p["banner_path"])) if p.get("banner_path") else ""
     first_photo = next((it["photos"][0] for it in items if it["photos"]), "")
@@ -268,7 +268,7 @@ def directory_page(kind, entries):
             f'<li><a href="/{e(en["path"])}/">{e(en["name"])} ({en["count"]})</a></li>' for en in sorted(by_city[city], key=lambda x: x["name"].lower()))
             + "</ul></section>")
     title = f"{k['dir_title']} : stock en ligne | Abracadeal"
-    desc = f"{k['intro']} {len(entries)} professionnel{'s' if len(entries) > 1 else ''} référencé{'s' if len(entries) > 1 else ''}."
+    desc = f"{k['intro']} {len(entries)} professionnel{'s' if len(entries) > 1 else ''} référencé{'s' if len(entries) > 1 else ''}, avec leur vitrine, leurs annonces et un contact direct."
     return page_head(title, desc, url, extra=ld_script(breadcrumb_ld(crumbs))) + "\n".join(body) + "\n" + PAGE_FOOT
 
 
