@@ -134,10 +134,10 @@ function networkOf(...parts: (string | null | undefined)[]): "ewigo" | "weecars"
 }
 function trustLine(category: string, network?: string | null) {
   if (network === "ewigo") return "Votre réseau est déjà là : Ewigo Venerque est en ligne sur Abracadeal (abracadeal.fr/ewigo-venerque).";
-  if (network === "weecars") return "Votre réseau est déjà là : WeeCars Angers, WeeCars Brest et WeeCars Bordeaux Est sont en ligne sur Abracadeal.";
+  if (network === "weecars") return "Votre réseau est déjà là : WeeCars Angers, WeeCars Brest, WeeCars Bordeaux Est et WeeCars Poitiers sont en ligne sur Abracadeal.";
   return category === "Agence immobilière"
     ? "Ils nous font confiance : Gubernatis Immobilier (Nice), Sophie Folley Immobilier."
-    : "Ils nous font confiance : Ewigo Venerque, Alternative Cars, WeeCars Angers, WeeCars Brest, WeeCars Bordeaux Est.";
+    : "Ils nous font confiance : Ewigo Venerque, Alternative Cars, WeeCars Angers, WeeCars Brest, WeeCars Bordeaux Est, WeeCars Poitiers.";
 }
 function apercuTemplates(category: string, n: number, followup: boolean, network?: string | null): Tpl {
   const vos = apercuNoun(category, n), plural = n !== 1, trust = trustLine(category, network);
