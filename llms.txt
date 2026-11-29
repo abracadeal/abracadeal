@@ -1,0 +1,22 @@
+# Abracadeal
+
+> Abracadeal (abracadeal.fr) est un site français de petites annonces gratuites, édité par iDream Lab : voitures et motos d'occasion, immobilier (vente et location), locations de vacances, et objets du quotidien, partout en France. Les particuliers publient gratuitement ; les professionnels (garages, concessions, agences immobilières) y diffusent leur stock, repris directement depuis leur propre site.
+
+## Pages principales
+- [Accueil et recherche d'annonces](https://abracadeal.fr/)
+- [Toutes les annonces par catégorie et par ville](https://abracadeal.fr/annonces/)
+- [Voitures d'occasion par marque et modèle](https://abracadeal.fr/auto/)
+- [Locations de vacances](https://abracadeal.fr/vacances.html)
+- [Professionnels présents sur Abracadeal](https://abracadeal.fr/professionnel/)
+- [Offre Pros Fondateurs (diffusion gratuite pour les pros)](https://abracadeal.fr/pro-fondateur.html)
+- [Conseils pour acheter une voiture d'occasion](https://abracadeal.fr/conseils/acheter-voiture-occasion.html)
+
+## Informations
+- [Aide](https://abracadeal.fr/aide.html)
+- [Règles de diffusion des annonces](https://abracadeal.fr/regles-diffusion.html)
+- [Comment les annonces sont classées](https://abracadeal.fr/classement-annonces.html)
+- [Contact](https://abracadeal.fr/contact.html)
+- [Mentions légales](https://abracadeal.fr/mentions-legales.html)
+
+## Plan du site
+- [Sitemap](https://abracadeal.fr/sitemap.xml)

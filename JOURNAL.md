@@ -3404,3 +3404,4 @@
 ## 29/11/2026 10h — Claude
 - Relance Search Console : Mac hors ligne, rien demandé (9 pages toujours en attente).
 - WeeCars : adresses de stock trouvées sur weecars.fr (pied de page « Nos agences ») et ajoutées en source_url : Lille Est 1981, Lille Ouest 1994, Narbonne 1995, Charleville 2104, La Rochelle 2036 → test du site relancé. 10 WeeCars prioritaires déjà « lisibles ». « SIGNATURE WEECARS » (liste manuelle d'Anthony, maxime.schwob@) laissé tel quel, sans adresse de stock.
+- 20h GEO (visibilité dans les IA) : ajout de /llms.txt (présentation d'Abracadeal + pages clés pour ChatGPT, Claude, Perplexity…). État : robots.txt autorise toutes les IA, données structurées présentes (Offer, AutoDealer, ItemList, Breadcrumb), 120 pages modèles avec repères, sitemap soumis à Bing le 28/11.
