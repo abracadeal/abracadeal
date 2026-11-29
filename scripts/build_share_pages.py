@@ -970,6 +970,49 @@ def hub_price_floor(sub, vehicles_only=False):
     return money(vals[0])
 
 
+def hub_faq(h1, items):
+    """29/11/2026 (GEO) : questions fréquentes + FAQPage JSON-LD sur les pages catégorie / ville, chiffres réels des annonces."""
+    e = lambda s: html.escape(str(s), quote=True)
+    qa = []
+    vals = []
+    for it in items:
+        if it["listing"].get("category") == "vacances":
+            continue
+        try:
+            v = float(it["listing"].get("price"))
+            if v > 0:
+                vals.append(v)
+        except (TypeError, ValueError):
+            pass
+    cats = {it["listing"].get("category") for it in items}
+    if len(cats) != 1 or "immobilier" in cats:  # pas de fourchette qui mélange ventes, locations ou rubriques différentes
+        vals = []
+    if len(vals) >= 3:
+        vals.sort()
+        med = vals[len(vals) // 2]
+        vals = [v for v in vals if v >= med * 0.1] or vals
+        qa.append((f"Quels sont les prix des annonces « {h1} » ?",
+                   f"Sur Abracadeal, les {len(vals)} annonces avec un prix vont de {money(vals[0])} à {money(vals[-1])}, pour un prix médian de {money(vals[len(vals)//2])}. Les prix évoluent à chaque nouvelle annonce."))
+    cities = []
+    for it in items:
+        c = (it["listing"].get("city") or "").strip()
+        if c and c not in cities:
+            cities.append(c)
+    if len(cities) >= 2:
+        qa.append((f"Dans quelles villes trouve-t-on ces annonces ?",
+                   f"Notamment à {', '.join(cities[:6])}. Chaque annonce indique la ville du vendeur."))
+    qa.append(("Comment contacter un vendeur ?",
+               "Ouvrez l’annonce et utilisez la messagerie d’Abracadeal ou le téléphone du vendeur, particulier ou professionnel. Il n’y a pas de commission : la transaction se fait directement entre vous."))
+    qa.append(("Publier une annonce sur Abracadeal, c’est payant ?",
+               "Non, la publication d’une annonce est gratuite pour les particuliers. Les professionnels peuvent aussi diffuser leur stock gratuitement avec l’offre Pros Fondateurs."))
+    if len(qa) < 3:
+        return ""
+    ld = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}
+    return ('<section class="card"><h2>Questions fréquentes</h2>'
+            + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in qa) + "</section>"
+            + ld_script(ld))
+
 def hub_page(title, h1, intro, desc, url, crumbs, items, links_title, links, redirect=None):
     e = lambda s: html.escape(str(s), quote=True)
     robots = "index,follow" if items else "noindex,follow"
@@ -986,6 +1029,8 @@ def hub_page(title, h1, intro, desc, url, crumbs, items, links_title, links, red
     else:
         body.append('<p class="card">Aucune annonce en ligne pour le moment dans cette rubrique. '
                     '<a href="/">Découvrir toutes les annonces sur Abracadeal</a> ou <a href="/">déposer une annonce</a>.</p>')
+    if shown:
+        body.append(hub_faq(h1, items))
     if links:
         body.append(f'<section class="card"><h2>{e(links_title)}</h2><ul class="links">'
                     + "".join(f'<li><a href="{e(u)}">{e(n)}</a></li>' for n, u in links) + "</ul></section>")
