@@ -3400,3 +3400,7 @@
 - SEO : 0 lien interne cassé (1 185 pages), sitemaps propres (974 URL, aucune absente ni en noindex), 240 pages vues par Google toutes présentes, indexées et à leur propre adresse. Titres en double : seulement tendances-vendeurs / vendeur-tendances et les copies d'adresse courte des vitrines (canonical vers garage/…, normal).
 - Repère « à savoir » ajouté sur Jaguar XE (seul modèle vu par Google qui n'en avait pas ; scripts/build_auto_seo_pages.py, page refaite au prochain passage).
 - Mails : rien à traiter (accord WeeCars Poitiers déjà traité, partage Google → Bing = connexion Bing Webmaster d'Anthony).
+
+## 29/11/2026 10h — Claude
+- Relance Search Console : Mac hors ligne, rien demandé (9 pages toujours en attente).
+- WeeCars : adresses de stock trouvées sur weecars.fr (pied de page « Nos agences ») et ajoutées en source_url : Lille Est 1981, Lille Ouest 1994, Narbonne 1995, Charleville 2104, La Rochelle 2036 → test du site relancé. 10 WeeCars prioritaires déjà « lisibles ». « SIGNATURE WEECARS » (liste manuelle d'Anthony, maxime.schwob@) laissé tel quel, sans adresse de stock.
