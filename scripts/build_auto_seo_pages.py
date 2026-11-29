@@ -213,6 +213,62 @@ def stats_html(items):
     if fu: parts.append(", ".join(fu).lower())
     return f"<p>Dans les annonces en ligne : {esc(' · '.join(parts))}.</p>" if parts else ""
 
+def faq_html(name,items,guide=""):
+    """29/11/2026 (GEO, Anthony : « fais ça maintenant ») : questions fréquentes visibles + FAQPage JSON-LD,
+    tirées des annonces en ligne (chiffres réels, mis à jour à chaque passage) — format que reprennent les IA."""
+    qa=[]; _d=datetime.date.today()
+    # mois/année seulement : la page ne « change » pas tous les jours pour Google (dates de mise à jour stables)
+    today=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"][_d.month-1]+f" {_d.year}"
+    prices=[]
+    for x in items:
+        try:
+            v=float(x.get("price"))
+            if v>0: prices.append(v)
+        except: pass
+    km=[]
+    for x in items:
+        try:
+            v=int(float(x.get("mileage")))
+            if v>0: km.append(v)
+        except: pass
+    ys=sorted({int(x["vehicle_year"]) for x in items if str(x.get("vehicle_year") or "").isdigit() and 1950<int(x["vehicle_year"])<2100})
+    fu=sorted({str(x.get("fuel")).strip().lower() for x in items if x.get("fuel")})
+    cities=[]
+    for x in items:
+        c=(x.get("city") or "").strip()
+        if c and c not in cities: cities.append(c)
+    def med(v):
+        v=sorted(v); n=len(v); return v[n//2] if n%2 else (v[n//2-1]+v[n//2])/2
+    nb=len(items); pl="s" if nb>1 else ""
+    if not items:
+        qa.append((f"Y a-t-il des {name} d’occasion en vente sur Abracadeal ?",
+                   f"Pas en ce moment ({today}). Créez une alerte gratuite sur Abracadeal : vous recevrez par e-mail les prochaines annonces {name} dès leur publication."))
+    if prices:
+        a=(f"Sur Abracadeal, en {today}, {'la seule ' + name + ' en vente est affichée à ' + money(prices[0]) if len(prices)==1 else f'les {len(prices)} {name} d’occasion en vente vont de {money(min(prices))} à {money(max(prices))}, pour un prix médian de {money(med(prices))}'}."
+           " Le prix dépend surtout de l’année, du kilométrage, de la finition et de l’entretien.")
+        qa.append((f"Combien coûte une {name} d’occasion ?",a))
+    if km:
+        a=(f"{'L’annonce en ligne affiche ' + f'{km[0]:,} km'.replace(',',' ') if len(km)==1 else ('Dans les annonces en ligne, le kilométrage va de ' + f'{min(km):,}'.replace(',',' ') + ' à ' + f'{max(km):,}'.replace(',',' ') + ' km (médiane : ' + f'{int(med(km)):,}'.replace(',',' ') + ' km)')}."
+           " Au-delà du compteur, vérifiez le carnet d’entretien, le contrôle technique et l’historique (rapport Histovec gratuit).")
+        qa.append((f"Quel kilométrage pour une {name} d’occasion ?",a))
+    if ys or fu:
+        bits=[]
+        if ys: bits.append(f"année {ys[0]}" if len(ys)==1 else f"années {ys[0]} à {ys[-1]}")
+        if fu: bits.append("motorisation " + ", ".join(fu))
+        qa.append((f"Quelles années et motorisations trouve-t-on ?", f"Dans les {nb} annonce{pl} en ligne : " + " ; ".join(bits) + "."))
+    if cities:
+        qa.append((f"Où trouver une {name} d’occasion ?",
+                   f"Les {name} en vente sur Abracadeal se trouvent notamment à {', '.join(cities[:5])}. Chaque annonce indique la ville du vendeur, particulier ou professionnel, que vous contactez directement, sans commission."))
+    if guide:
+        qa.append((f"Que faut-il savoir sur la {name} ?",guide))
+    if items:
+        qa.append(("Comment être prévenu des nouvelles annonces ?",
+                   f"Créez une alerte gratuite sur Abracadeal : chaque matin, vous recevez par e-mail les nouvelles annonces {name} publiées."))
+    if len(qa)<2: return ""
+    ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in qa]}
+    body="".join(f'<details style="margin:8px 0;padding:12px 14px;border:1px solid #ebe4ef;border-radius:14px;background:#fff"><summary style="font-weight:700;cursor:pointer">{esc(q)}</summary><p style="margin:8px 0 0">{esc(a)}</p></details>' for q,a in qa)
+    return f'<h2>Questions fréquentes : {esc(name)} d’occasion</h2>{body}<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>'
+
 def card(l):
     return f'<li><a href="/annonce/{esc(l["id"])}/"><strong>{esc(l.get("title") or "Annonce automobile")}</strong><span>{esc(money(l.get("price")))}</span><small>{esc(l.get("city"))}</small></a></li>'
 
@@ -294,6 +350,7 @@ def main():
         desc=(f"{n} {mk} d’occasion en ligne sur Abracadeal{', '+rng if rng else ''}{' — '+', '.join(cts) if cts else ''}. "
               f"Annonces de particuliers et de professionnels, sans commission : comparez modèles, prix et kilométrages.")
         ALERT[ms]=alert_cta(q=mk,label=f"{mk} d’occasion")
+        EXTRA[ms]=(faq_html(mk,its),False)  # 29/11/2026 (GEO) : questions fréquentes aussi sur la page marque
         specs[ms]=("make",its,(f"{mk} d'occasion dès {lo} : {n} annonce{pl} | Abracadeal" if lo else f"{mk} d'occasion : {make_kind(mk)} | Abracadeal"),f"{mk} d’occasion",desc,SITE+f"/auto/{ms}/",its,model_links+make_links)
         for md,sub in models.items():
             if not md: continue
@@ -303,7 +360,8 @@ def main():
             guide=MODEL_GUIDES.get(p,"")
             others=[x for k2,arr in models.items() if k2!=md for x in arr][:8] if len(sub)<6 else []
             extra=(f"<h2>{esc(fn)} : à savoir</h2><p>{esc(guide)}</p>" if guide else "")+stats_html(sub)+\
-                  (f'<h2>Autres {esc(mk)} d’occasion</h2><ul class="grid">'+''.join(card(x) for x in others)+'</ul>' if others else "")
+                  (f'<h2>Autres {esc(mk)} d’occasion</h2><ul class="grid">'+''.join(card(x) for x in others)+'</ul>' if others else "")+\
+                  faq_html(fn,sub,guide)
             EXTRA[p]=(extra,bool(guide))
             ALERT[p]=alert_cta(q=fn,label=f"{fn} d’occasion")
             specs[p]=("model",sub,(f"{fn} d'occasion dès {lo} | Abracadeal" if lo else f"{fn} d'occasion | Abracadeal"),f"{fn} d’occasion",desc,SITE+f"/auto/{p}/",sub,[(f"Toutes les {mk}",f"/auto/{ms}/")]+model_links)
@@ -344,7 +402,8 @@ def main():
         ALERT[r]=alert_cta(q=name,label=f"{name} d’occasion")
         EXTRA[r]=((f'<p><strong>Aucune {esc(name)} en vente sur Abracadeal en ce moment.</strong> Créez une alerte gratuite : vous recevrez par e-mail les prochaines annonces dès leur publication.</p>')
                   +(f"<h2>{esc(name)} : à savoir</h2><p>{esc(guide)}</p>" if guide else "")
-                  +(f'<h2>{"Autres "+esc(mk)+" d’occasion" if makes.get(mk) else "Dernières voitures d’occasion"}</h2><ul class="grid">'+''.join(card(x) for x in others)+'</ul>' if others else ""),True)
+                  +(f'<h2>{"Autres "+esc(mk)+" d’occasion" if makes.get(mk) else "Dernières voitures d’occasion"}</h2><ul class="grid">'+''.join(card(x) for x in others)+'</ul>' if others else "")
+                  +faq_html(name,[],guide),True)
         rel_links=[(f"Toutes les {mk}",f"/auto/{slug(mk)}/")] if (len(parts)==2 and makes.get(mk)) else []
         specs[r]=("empty",[],f"{name} d'occasion | Abracadeal",f"{name} d’occasion",
                   f"{name} d’occasion : aucune annonce en ce moment sur Abracadeal. Créez une alerte gratuite pour être prévenu des prochaines, et découvrez d’autres voitures d’occasion.",
