@@ -59,6 +59,7 @@ def esc(s): return html.escape(str(s or ""),quote=True)
 # 19/11/2026 (SEO) : repères généraux sur les modèles que Google montre déjà (Search Console : Fabia 124 impressions,
 # Corsa 103, DS 3 Crossback 100, Mokka 98, Crossland 97…). Faits connus et stables sur le modèle, rien sur les annonces.
 MODEL_GUIDES={
+ "jaguar/xe":"La Jaguar XE est la berline compacte premium de Jaguar, lancée en 2015 face à la BMW Série 3 et à la Mercedes Classe C. Sa structure est en grande partie en aluminium et elle a surtout reçu des 4 cylindres Ingenium diesel et essence. Restylée en 2019, elle n’est plus produite depuis 2024.",
  "bmw/z4":"Le BMW Z4 est le roadster deux places de BMW, lancé en 2002. La 3e génération (G29), sortie en 2019, a été développée avec la Toyota GR Supra, en 4 ou 6 cylindres essence.",
  "dacia/dokker":"Le Dacia Dokker est le ludospace de Dacia, vendu de 2012 à 2021 en version passagers et en fourgonnette utilitaire (Dokker Van). Simple et très logeable, il a été remplacé par le Dacia Jogger côté familial.",
  "porsche/boxster":"Le Porsche Boxster est le roadster à moteur central de Porsche, lancé en 1996, cousin découvrable du Cayman. Depuis 2016 (génération 982), il s’appelle 718 Boxster, avec des 4 cylindres turbo puis des 6 cylindres sur les versions GTS 4.0 et Spyder.",
