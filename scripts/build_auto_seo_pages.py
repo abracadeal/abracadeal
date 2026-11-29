@@ -255,7 +255,7 @@ def faq_html(name,items,guide=""):
         bits=[]
         if ys: bits.append(f"année {ys[0]}" if len(ys)==1 else f"années {ys[0]} à {ys[-1]}")
         if fu: bits.append("motorisation " + ", ".join(fu))
-        qa.append((f"Quelles années et motorisations trouve-t-on ?", f"Dans les {nb} annonce{pl} en ligne : " + " ; ".join(bits) + "."))
+        qa.append((f"Quelles années et motorisations trouve-t-on ?", (f"Dans les {nb} annonces en ligne : " if nb>1 else "Dans l’annonce en ligne : ") + " ; ".join(bits) + "."))
     if cities:
         qa.append((f"Où trouver une {name} d’occasion ?",
                    f"Les {name} en vente sur Abracadeal se trouvent notamment à {', '.join(cities[:5])}. Chaque annonce indique la ville du vendeur, particulier ou professionnel, que vous contactez directement, sans commission."))
