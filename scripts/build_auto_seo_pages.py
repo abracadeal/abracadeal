@@ -58,6 +58,61 @@ def esc(s): return html.escape(str(s or ""),quote=True)
 
 # 19/11/2026 (SEO) : repères généraux sur les modèles que Google montre déjà (Search Console : Fabia 124 impressions,
 # Corsa 103, DS 3 Crossback 100, Mokka 98, Crossland 97…). Faits connus et stables sur le modèle, rien sur les annonces.
+MAKE_GUIDES={
+ "abarth":"Abarth est la marque sportive de Fiat, connue pour ses versions musclées de la Fiat 500 (595, 695) et, depuis 2023, pour l’Abarth 500e électrique.",
+ "alfa-romeo":"Alfa Romeo est la marque sportive italienne du groupe Stellantis, fondée en 1910 à Milan. Ses modèles phares en occasion : Giulietta, Giulia, Stelvio et le SUV compact Tonale.",
+ "audi":"Audi est la marque premium du groupe Volkswagen, basée à Ingolstadt. Sa transmission intégrale quattro et ses gammes A (berlines), Q (SUV), S et RS (sportives) et e-tron (électriques) en font une valeur sûre en occasion.",
+ "bmw-motorrad":"BMW Motorrad est la division moto de BMW, réputée pour ses bicylindres boxer et sa gamme GS de motos de voyage, parmi les plus vendues d’Europe.",
+ "bmw":"BMW est le constructeur premium bavarois, connu pour ses berlines à propulsion (Séries 1 à 8), ses SUV X, ses sportives M et ses électriques i (i3, i4, iX).",
+ "cadillac":"Cadillac est la marque de luxe américaine du groupe General Motors, rare en France : la plupart des modèles en occasion sont importés, avec de gros moteurs essence.",
+ "chevrolet":"Chevrolet est la marque grand public de General Motors. Elle a quitté le marché européen en 2015 ; en France on trouve surtout des Spark, Aveo, Cruze, Captiva et des importations américaines comme la Camaro ou la Corvette.",
+ "citroen":"Citroën est la marque française du groupe Stellantis, connue pour le confort de ses suspensions. Ses modèles les plus courants en occasion : C3, C4, C5 Aircross, Berlingo et les utilitaires Jumpy et Jumper.",
+ "cupra":"Cupra, d’abord nom des versions sportives de Seat, est devenue une marque à part entière en 2018 : Formentor, Born (électrique), Leon et Ateca.",
+ "dacia":"Dacia, marque roumaine du groupe Renault, propose les voitures neuves parmi les moins chères d’Europe : Sandero, Duster, Jogger, Spring (électrique). Simples et robustes, elles gardent bien leur valeur en occasion.",
+ "dodge":"Dodge est une marque américaine du groupe Stellantis, connue pour ses muscle cars (Challenger, Charger) ; les modèles vendus en France sont surtout des importations.",
+ "ds":"DS Automobiles est la marque premium française de Stellantis, issue de Citroën en 2015 : DS 3, DS 4, DS 7 et DS 9, avec de nombreuses versions hybrides rechargeables E-Tense.",
+ "ducati":"Ducati est le constructeur de motos sportives italien, propriété d’Audi : Panigale, Monster, Multistrada et Scrambler.",
+ "fiat":"Fiat est le constructeur italien du groupe Stellantis, connu pour ses citadines : 500, Panda, Tipo, et l’utilitaire Ducato, très utilisé pour les camping-cars.",
+ "ford":"Ford est le constructeur américain présent en Europe depuis plus d’un siècle : Fiesta et Focus (arrêtées), Puma et Kuga, Mustang, et les utilitaires Transit et Ranger, parmi les plus vendus.",
+ "harley-davidson":"Harley-Davidson est le constructeur de motos américain fondé en 1903, emblématique des customs à bicylindre en V : Sportster, Softail, Touring (Electra Glide, Street Glide).",
+ "honda":"Honda est un constructeur japonais réputé pour sa fiabilité, en voiture (Jazz, Civic, CR-V, HR-V, en hybride) comme en moto (CB, Africa Twin, scooters).",
+ "hummer":"Hummer était la marque de gros 4x4 de General Motors (H1, H2, H3), arrêtée en 2010 puis relancée en électrique sous le nom GMC Hummer EV. Les modèles en France sont des importations rares.",
+ "hyundai":"Hyundai est le constructeur coréen, avec une gamme large et bien équipée : i10, i20, i30, Tucson, Kona et Ioniq 5 électrique. Sa garantie de 5 ans suit la voiture en cas de revente.",
+ "iveco":"Iveco est le constructeur italien de véhicules utilitaires et de camions, dont le Daily, grand fourgon très répandu chez les artisans et pour les camping-cars.",
+ "jaguar":"Jaguar est la marque de luxe britannique du groupe Tata, associée à Land Rover : XE, XF, F-Pace, F-Type et l’I-Pace électrique.",
+ "jeep":"Jeep est la marque américaine de 4x4 du groupe Stellantis : Wrangler, Grand Cherokee, Compass, Renegade et Avenger.",
+ "kawasaki":"Kawasaki est un constructeur japonais de motos, connu pour ses sportives Ninja, ses roadsters Z et ses trails Versys.",
+ "keeway":"Keeway est une marque de motos et scooters à petit prix, surtout présente en 125 cm³.",
+ "kia":"Kia est le constructeur coréen du groupe Hyundai : Picanto, Rio, Ceed, Sportage, Niro et EV6. Sa garantie de 7 ans (ou 150 000 km) suit la voiture en cas de revente, un vrai plus en occasion.",
+ "land-rover":"Land Rover est la marque britannique de 4x4 de luxe du groupe Tata : Defender, Discovery et la gamme Range Rover (Evoque, Velar, Sport).",
+ "lexus":"Lexus est la marque de luxe de Toyota, pionnière de l’hybride haut de gamme : CT, UX, NX, RX, réputées pour leur fiabilité.",
+ "mazda":"Mazda est un constructeur japonais connu pour ses moteurs essence Skyactiv et son roadster MX-5 : Mazda2, Mazda3, CX-30, CX-5.",
+ "mercedes":"Mercedes-Benz est le constructeur premium allemand : Classes A, C, E et S, SUV GLA à GLS, sportives AMG, électriques EQ et la Classe V, très prisée des chauffeurs VTC.",
+ "mercedes-benz":"Mercedes-Benz est le constructeur premium allemand : Classes A, C, E et S, SUV GLA à GLS, sportives AMG, électriques EQ et la Classe V, très prisée des chauffeurs VTC.",
+ "mg-motor":"MG, ancienne marque britannique aujourd’hui propriété du chinois SAIC, propose des voitures bien équipées à prix serrés : MG4 électrique, ZS, HS hybride rechargeable.",
+ "mini":"Mini est la marque britannique du groupe BMW : Mini 3 et 5 portes, Cabrio, Clubman et Countryman, en essence, hybride et électrique.",
+ "mitsubishi":"Mitsubishi est un constructeur japonais connu pour ses 4x4 et SUV (Outlander hybride rechargeable, Eclipse Cross, ASX) et son pick-up L200.",
+ "nissan":"Nissan est le constructeur japonais allié à Renault : Micra, Juke, Qashqai (pionnier du SUV compact), X-Trail, Leaf électrique et la sportive GT-R.",
+ "opel":"Opel est le constructeur allemand du groupe Stellantis depuis 2017 : Corsa, Astra, Mokka, Grandland et l’utilitaire Vivaro.",
+ "peugeot":"Peugeot est le constructeur français du groupe Stellantis : 208, 2008, 308, 3008 et 5008, plus les utilitaires Partner et Expert, parmi les voitures les plus vendues en France.",
+ "porsche":"Porsche est le constructeur de voitures de sport allemand du groupe Volkswagen : 911, 718 Boxster et Cayman, Cayenne, Macan, Panamera et Taycan électrique. Les Porsche gardent une très bonne cote en occasion.",
+ "renault":"Renault est le premier constructeur français : Clio, Captur, Mégane, Austral, Scenic, Arkana et la R5 électrique, plus les utilitaires Kangoo, Trafic et Master.",
+ "seat":"Seat est la marque espagnole du groupe Volkswagen : Ibiza, Leon, Arona, Ateca et Tarraco, qui partagent leurs moteurs avec Volkswagen et Skoda.",
+ "shelby":"Shelby American, fondée par Carroll Shelby, prépare des Ford Mustang hautes performances (GT350, GT500) ; les modèles en France sont rares et recherchés.",
+ "skoda":"Skoda est la marque tchèque du groupe Volkswagen, réputée pour son rapport prix / espace : Fabia, Octavia, Superb, Kamiq, Karoq, Kodiaq et Enyaq électrique.",
+ "suzuki":"Suzuki est un constructeur japonais spécialiste des petites voitures et des 4x4 compacts (Swift, Ignis, Vitara, Jimny), ainsi que des motos (GSX, V-Strom).",
+ "tesla":"Tesla est le constructeur américain de voitures 100 % électriques : Model 3, Model Y (fabriquée en Allemagne), Model S et Model X, avec mises à jour à distance et réseau de Superchargeurs.",
+ "toyota":"Toyota est le premier constructeur mondial, pionnier de l’hybride avec la Prius : Yaris, Corolla, C-HR, RAV4, Land Cruiser et le pick-up Hilux, réputés pour leur fiabilité.",
+ "volkswagen":"Volkswagen est le premier constructeur européen : Polo, Golf, T-Roc, Tiguan, Passat, ID.3 et ID.4 électriques, et les utilitaires Transporter et Caddy.",
+ "volvo":"Volvo est le constructeur suédois, propriété du chinois Geely, réputé pour la sécurité : XC40, XC60, XC90, V60 et V90, avec de nombreuses versions hybrides rechargeables et électriques.",
+ "diesel":"Le diesel reste intéressant pour les gros rouleurs (plus de 15 000 km par an) grâce à sa faible consommation. Vérifiez la vignette Crit’Air (2 pour les diesels récents) si vous roulez dans une zone à faibles émissions (ZFE).",
+ "essence":"L’essence convient aux petits et moyens rouleurs et aux trajets urbains. Les moteurs récents (Crit’Air 1) sont autorisés dans toutes les zones à faibles émissions.",
+ "electrique":"Une voiture électrique d’occasion coûte peu à l’usage et bénéficie de la vignette Crit’Air 0. Vérifiez l’état de santé de la batterie (SoH) et l’autonomie réelle avant d’acheter.",
+ "hybride":"L’hybride (simple ou rechargeable) réduit la consommation en ville. Une hybride rechargeable n’est vraiment économique que si on la recharge souvent ; vérifiez la garantie de la batterie.",
+ "moins-de-5000-euros":"Sous 5 000 €, privilégiez une voiture simple et bien entretenue, avec un contrôle technique de moins de 6 mois, un carnet d’entretien suivi et un rapport Histovec gratuit.",
+ "moins-de-10000-euros":"Entre 5 000 et 10 000 €, on trouve des citadines et compactes récentes bien entretenues. Comparez le kilométrage, l’historique d’entretien et la vignette Crit’Air.",
+ "moins-de-20000-euros":"Sous 20 000 €, l’offre est large : SUV compacts, familiales récentes, hybrides. Vérifiez si la garantie constructeur court encore et demandez les factures d’entretien.",
+}
 MODEL_GUIDES={
  "jaguar/xe":"La Jaguar XE est la berline compacte premium de Jaguar, lancée en 2015 face à la BMW Série 3 et à la Mercedes Classe C. Sa structure est en grande partie en aluminium et elle a surtout reçu des 4 cylindres Ingenium diesel et essence. Restylée en 2019, elle n’est plus produite depuis 2024.",
  "bmw/z4":"Le BMW Z4 est le roadster deux places de BMW, lancé en 2002. La 3e génération (G29), sortie en 2019, a été développée avec la Toyota GR Supra, en 4 ou 6 cylindres essence.",
@@ -350,7 +405,8 @@ def main():
         desc=(f"{n} {mk} d’occasion en ligne sur Abracadeal{', '+rng if rng else ''}{' — '+', '.join(cts) if cts else ''}. "
               f"Annonces de particuliers et de professionnels, sans commission : comparez modèles, prix et kilométrages.")
         ALERT[ms]=alert_cta(q=mk,label=f"{mk} d’occasion")
-        EXTRA[ms]=(faq_html(mk,its),False)  # 29/11/2026 (GEO) : questions fréquentes aussi sur la page marque
+        _mg=MAKE_GUIDES.get(ms,"")
+        EXTRA[ms]=((f"<h2>{esc(mk)} : à savoir</h2><p>{esc(_mg)}</p>" if _mg else "")+faq_html(mk,its),False)  # 29/11 FAQ, 30/11 repère marque
         specs[ms]=("make",its,(f"{mk} d'occasion dès {lo} : {n} annonce{pl} | Abracadeal" if lo else f"{mk} d'occasion : {make_kind(mk)} | Abracadeal"),f"{mk} d’occasion",desc,SITE+f"/auto/{ms}/",its,model_links+make_links)
         for md,sub in models.items():
             if not md: continue
@@ -371,6 +427,7 @@ def main():
         if sub:
             desc=f"Parcourez les voitures d’occasion {label.lower()} actuellement disponibles sur Abracadeal, avec prix, marque, modèle et localisation."
             specs[key]=("fuel",sub,f"Voitures {label.lower()} d'occasion | Abracadeal",f"Voitures {label.lower()} d’occasion",desc,SITE+f"/auto/{key}/",sub,make_links)
+            if MAKE_GUIDES.get(key) and key not in EXTRA: EXTRA[key]=(f"<h2>Voitures {esc(label.lower())} : à savoir</h2><p>{esc(MAKE_GUIDES[key])}</p>"+faq_html(f"voiture {label.lower()}",sub),False)
     for ceiling,p in BUDGETS:
         sub=[]
         for x in rows:
@@ -382,6 +439,7 @@ def main():
             desc=f"Trouvez une voiture d’occasion à moins de {ceiling:,} € sur Abracadeal. Comparez les annonces disponibles par marque, modèle et ville.".replace(","," ")
             ALERT[p]=alert_cta(prix=ceiling,label=f"à moins de {ceiling:,} €".replace(","," "))
             specs[p]=("budget",sub,label+" | Abracadeal",label,desc,SITE+f"/auto/{p}/",sub,make_links)
+            if MAKE_GUIDES.get(p) and p not in EXTRA: EXTRA[p]=(f"<h2>Acheter à moins de {ceiling:,} € : à savoir</h2><p>{esc(MAKE_GUIDES[p])}</p>".replace(","," "),False)
     # 25/11/2026 (SEO) : une page que Google montre déjà (data/google-seen-pages.txt) ne disparaît plus quand le modèle est vendu
     # (avant : page supprimée → erreur 404 → position perdue, ex. Opel Crossland 92 affichages, 6e sur « crossland occasion nantes »).
     # Elle reste en ligne avec : « aucune en vente en ce moment », les repères, d'autres voitures proches et « Prévenez-moi ».

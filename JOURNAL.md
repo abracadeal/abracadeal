@@ -3418,3 +3418,7 @@
   annonce supprimée / vendue depuis 30 j → page catégorie+ville la plus proche (build_share_pages) ; page catégorie/ville vidée → page parente ; page /auto/ disparue → marque puis /auto/ (build_auto_seo_pages) ; page pro dont l'adresse change → nouvelle adresse, sinon annuaire (build_pro_pages).
 - Rattrapage : 203 anciennes adresses déjà en 404 (historique git) recréées en redirection (162 annonces, 22 /auto/ dont mercedes-benz → mercedes, 5 /annonces/, anciennes adresses Ewigo / WeeCars Poitiers / Bordeaux Est / Alternative Cars / Brest / MyCreativeSite, pages demo/test → accueil).
 - « Soft 404 » (mail Search Console du 29/11) : les pages modèles gardées sans annonce ne commencent plus par « Aucune … en vente » ni « 0 annonce en ligne » : voitures proches, repères, FAQ, phrase d'alerte.
+
+## 30/11/2026 23h45 — Claude : « SEO »
+- Repères « à savoir » pour les 48 pages marque (Audi, Peugeot, Renault, Mercedes, Harley…) + carburants (diesel, essence, électrique, hybride, avec FAQ) + budgets (< 5 000 / 10 000 / 20 000 €). Toutes les pages /auto/ ont maintenant un texte de référence.
+- Point : 16 premiers mails + 14 relances aujourd'hui (7 WeeCars), 2 clics (WeeCars Valenciennes, Ewigo), aucun accord en attente, 712 annonces actives. Mac hors ligne : Search Console / Bing non consultés.
