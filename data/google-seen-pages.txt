@@ -243,3 +243,4 @@ auto/kia/sportage
 auto/ford/transit
 auto/volvo
 auto/jaguar/xe
+auto/volkswagen/polo
