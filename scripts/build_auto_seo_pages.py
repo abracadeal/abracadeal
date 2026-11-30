@@ -439,7 +439,7 @@ def main():
             desc=f"Trouvez une voiture d’occasion à moins de {ceiling:,} € sur Abracadeal. Comparez les annonces disponibles par marque, modèle et ville.".replace(","," ")
             ALERT[p]=alert_cta(prix=ceiling,label=f"à moins de {ceiling:,} €".replace(","," "))
             specs[p]=("budget",sub,label+" | Abracadeal",label,desc,SITE+f"/auto/{p}/",sub,make_links)
-            if MAKE_GUIDES.get(p) and p not in EXTRA: EXTRA[p]=(f"<h2>Acheter à moins de {ceiling:,} € : à savoir</h2><p>{esc(MAKE_GUIDES[p])}</p>".replace(","," "),False)
+            if MAKE_GUIDES.get(p) and p not in EXTRA: EXTRA[p]=(f"<h2>Acheter à moins de {f'{ceiling:,}'.replace(',',' ')} € : à savoir</h2><p>{esc(MAKE_GUIDES[p])}</p>",False)
     # 25/11/2026 (SEO) : une page que Google montre déjà (data/google-seen-pages.txt) ne disparaît plus quand le modèle est vendu
     # (avant : page supprimée → erreur 404 → position perdue, ex. Opel Crossland 92 affichages, 6e sur « crossland occasion nantes »).
     # Elle reste en ligne avec : « aucune en vente en ce moment », les repères, d'autres voitures proches et « Prévenez-moi ».
