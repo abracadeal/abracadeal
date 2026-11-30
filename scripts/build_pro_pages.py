@@ -177,6 +177,15 @@ def load_registry():
         return {}
 
 
+
+def gone_html(target):
+    """30/11/2026 : page déplacée → redirection immédiate (Google : « page avec redirection », plus de 404)."""
+    t = html.escape(target, quote=True)
+    return ('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Page déplacée | Abracadeal</title>'
+            f'<link rel="canonical" href="{t}"><meta http-equiv="refresh" content="0; url={t}">'
+            f'<script>location.replace({json.dumps(target)})</script></head><body><p>Cette page a changé d’adresse : '
+            f'<a href="{t}">continuer</a></p></body></html>\n<!-- gone -->\n')
+
 def assign_path(registry, oid, kind, name, city, slug=None):
     old = registry.get(oid)
     if old and old.get("path", "").split("/")[0] == kind:
@@ -280,6 +289,9 @@ def main():
             by_owner[l["owner_id"]].append(l)
     registry = load_registry()
     old_shorts = {v["short"] for v in registry.values() if v.get("short")}
+    # 30/11/2026 : anciennes adresses de chaque pro, pour rediriger au lieu d'une 404 quand l'adresse change
+    old_paths = {oid: v.get("path") for oid, v in registry.items() if v.get("path")}
+    old_short_owner = {v["short"]: oid for oid, v in registry.items() if v.get("short")}
     pages, entries = {}, collections.defaultdict(list)
     for oid, listings in by_owner.items():
         p = pros.get(oid, {})
@@ -312,14 +324,14 @@ def main():
     for v in registry.values():
         if v.get("short") and v["short"] not in shorts:
             v.pop("short")
+    new_path_by_old = {op: registry[oid]["path"] for oid, op in old_paths.items()
+                       if oid in registry and registry[oid].get("path") and registry[oid]["path"] != op}
     for slug in old_shorts - set(shorts):
         old = os.path.join(BASE, slug, "index.html")
-        if os.path.exists(old):
-            os.remove(old)
-            try:
-                os.rmdir(os.path.dirname(old))
-            except OSError:
-                pass
+        if os.path.exists(old) and "<!-- gone -->" not in open(old, encoding="utf-8").read():
+            oid = old_short_owner.get(slug)
+            tgt = f"{SITE}/{registry[oid]['path']}/" if oid in registry and registry[oid].get("active") else f"{SITE}/"
+            write_if_changed(old, gone_html(tgt))
     for slug, path in shorts.items():
         write_if_changed(os.path.join(BASE, slug, "index.html"), pages[path])
     keep, changed = set(), {}
@@ -336,7 +348,13 @@ def main():
         if os.path.isdir(root):
             for d, _dirs, files in os.walk(root, topdown=False):
                 if os.path.normpath(d) not in keep and "index.html" in files:
-                    os.remove(os.path.join(d, "index.html"))
+                    # 30/11/2026 : plus de 404 — redirection vers la nouvelle adresse du pro, sinon vers l'annuaire
+                    idx = os.path.join(d, "index.html")
+                    if "<!-- gone -->" not in open(idx, encoding="utf-8").read():
+                        rel = os.path.relpath(d, BASE).replace(os.sep, "/")
+                        np_ = new_path_by_old.get(rel)
+                        tgt = f"{SITE}/{np_}/" if np_ else (f"{SITE}/{kind}/" if entries[kind] else f"{SITE}/")
+                        write_if_changed(idx, gone_html(tgt))
                 if os.path.isdir(d) and not os.listdir(d):
                     os.rmdir(d)
     write_if_changed(REGISTRY, json.dumps(dict(sorted(registry.items())), ensure_ascii=False, indent=1) + "\n")

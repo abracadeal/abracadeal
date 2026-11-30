@@ -283,7 +283,7 @@ def page(title,h1,desc,url,items,related,robots="index,follow",canonical=None,ex
         f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(md)}">'
         f'<meta property="og:url" content="{esc(url)}"><meta property="og:image" content="{SITE}/icon-512.png">')
     head_extra=og+FONTS+'<style>'+SITE_CSS+'.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;padding:0;list-style:none}.grid li a{display:grid;gap:4px;background:#fff;border:1px solid #ebe4ef;padding:14px 16px;border-radius:16px;box-shadow:0 7px 20px rgba(35,17,48,.055);text-decoration:none;color:#26122f}.grid span{font-weight:800;color:#1c1222}.grid small{color:#756a7e}nav.top{font-size:.85rem;color:#756a7e;margin:4px 0 12px}nav.top a{color:#756a7e}</style>'+HUMAN_LINKS
-    return f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{esc(md)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canonical or url)}"><script type="application/ld+json">{json.dumps(crumbs,ensure_ascii=False)}</script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>{head_extra}</head><body>{HEADER}<main><nav class="top"><a href="/">Accueil</a> › <a href="/auto/">Auto</a> › {esc(h1)}</nav><h1>{esc(h1)}</h1><p class="intro">{esc(desc)}</p><p><strong>{len(items)} annonce{'s' if len(items)>1 else ''} en ligne.</strong></p><ul class="grid">{listings}</ul>{extra}{f'<h2>Explorer aussi</h2><ul class="links">{rel}</ul>' if rel else ''}</main><footer><a href="/">Abracadeal</a> — petites annonces en France · Site réalisé par <a href="https://mycreativesite.fr/">MyCreativeSite</a></footer></body></html>'''
+    return f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><meta name="description" content="{esc(md)}"><meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canonical or url)}"><script type="application/ld+json">{json.dumps(crumbs,ensure_ascii=False)}</script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script>{head_extra}</head><body>{HEADER}<main><nav class="top"><a href="/">Accueil</a> › <a href="/auto/">Auto</a> › {esc(h1)}</nav><h1>{esc(h1)}</h1><p class="intro">{esc(desc)}</p>{f"<p><strong>{len(items)} annonce{'s' if len(items)>1 else ''} en ligne.</strong></p><ul class='grid'>{listings}</ul>" if items else ""}{extra}{f'<h2>Explorer aussi</h2><ul class="links">{rel}</ul>' if rel else ''}</main><footer><a href="/">Abracadeal</a> — petites annonces en France · Site réalisé par <a href="https://mycreativesite.fr/">MyCreativeSite</a></footer></body></html>'''
 
 def write(path,content):
     os.makedirs(os.path.dirname(path),exist_ok=True)
@@ -400,13 +400,15 @@ def main():
         others=[x for arr in makes.get(mk,{}).values() for x in arr][:8] or sorted(rows,key=lambda x:str(x.get("created_at","")),reverse=True)[:8]
         guide=MODEL_GUIDES.get(r,"")
         ALERT[r]=alert_cta(q=name,label=f"{name} d’occasion")
-        EXTRA[r]=((f'<p><strong>Aucune {esc(name)} en vente sur Abracadeal en ce moment.</strong> Créez une alerte gratuite : vous recevrez par e-mail les prochaines annonces dès leur publication.</p>')
+        # 30/11/2026 : contre le « soft 404 » de Google, la page commence par du vrai contenu (voitures proches, repères),
+        # et la mention « pas en vente en ce moment » devient une phrase d'alerte plus bas.
+        EXTRA[r]=((f'<h2>{"Autres "+esc(mk)+" d’occasion à vendre" if makes.get(mk) else "Voitures d’occasion à vendre"}</h2><ul class="grid">'+''.join(card(x) for x in others)+'</ul>' if others else "")
                   +(f"<h2>{esc(name)} : à savoir</h2><p>{esc(guide)}</p>" if guide else "")
-                  +(f'<h2>{"Autres "+esc(mk)+" d’occasion" if makes.get(mk) else "Dernières voitures d’occasion"}</h2><ul class="grid">'+''.join(card(x) for x in others)+'</ul>' if others else "")
+                  +f'<p>Les annonces {esc(name)} partent vite : créez une alerte gratuite pour recevoir les prochaines par e-mail dès leur publication.</p>'
                   +faq_html(name,[],guide),True)
         rel_links=[(f"Toutes les {mk}",f"/auto/{slug(mk)}/")] if (len(parts)==2 and makes.get(mk)) else []
         specs[r]=("empty",[],f"{name} d'occasion | Abracadeal",f"{name} d’occasion",
-                  f"{name} d’occasion : aucune annonce en ce moment sur Abracadeal. Créez une alerte gratuite pour être prévenu des prochaines, et découvrez d’autres voitures d’occasion.",
+                  f"{name} d’occasion sur Abracadeal : repères sur le modèle, prix et conseils, voitures proches à vendre et alerte gratuite pour recevoir les prochaines annonces.",
                   SITE+f"/auto/{r}/",[],rel_links+make_links)
     ids={r:frozenset(str(x["id"]) for x in v[1]) for r,v in specs.items()}
     # Doublons seulement dans la même famille (intentions de recherche différentes sinon) :
@@ -442,7 +444,16 @@ def main():
         folder=os.path.join(ROOT,*rel.split("/")) if rel else ROOT; keep.add(os.path.normpath(folder)); changed[rel]=write(os.path.join(folder,"index.html"),content)
     if os.path.isdir(ROOT):
         for d,dirs,files in os.walk(ROOT,topdown=False):
-            if os.path.normpath(d) not in keep and "index.html" in files: os.remove(os.path.join(d,"index.html"))
+            if os.path.normpath(d) not in keep and "index.html" in files:
+                # 30/11/2026 (Anthony : plus de « page introuvable ») : redirection vers la marque, sinon /auto/, au lieu d'une 404
+                idx=os.path.join(d,"index.html")
+                if "<!-- gone -->" not in open(idx,encoding="utf-8").read():
+                    rel=os.path.relpath(d,ROOT).replace(os.sep,"/"); par="/".join(rel.split("/")[:-1])
+                    while par and par not in pages: par="/".join(par.split("/")[:-1])
+                    tgt=f'{SITE}/auto/{par+"/" if par else ""}'
+                    write(idx,'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Page déplacée | Abracadeal</title>'
+                              f'<link rel="canonical" href="{tgt}"><meta http-equiv="refresh" content="0; url={tgt}"><script>location.replace("{tgt}")</script></head>'
+                              f'<body><p>Cette page n’est plus disponible. <a href="{tgt}">Voir les voitures d’occasion</a></p></body></html>\n<!-- gone -->\n')
             if d!=ROOT and os.path.isdir(d) and not os.listdir(d): os.rmdir(d)
     lines=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for rel in sorted(pages):

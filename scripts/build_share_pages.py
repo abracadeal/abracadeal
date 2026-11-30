@@ -1242,6 +1242,29 @@ def dedupe_hubs(pages, meta):
     return {r: k for r, k in canon.items() if r in pages and not pages[r][1]}
 
 
+# 30/11/2026 (Anthony : « je veux plus voir page non trouvée, problème d'indexation ») : plus aucune adresse publiée
+# ne renvoie d'erreur 404. Une page qui n'a plus lieu d'être (annonce supprimée ou vendue depuis 30 jours, page ville vidée)
+# devient une redirection immédiate vers la page la plus proche : Google la classe « page avec redirection » (normal),
+# plus « introuvable (404) ». Ces petites pages restent définitivement (marque GONE_MARK).
+GONE_MARK = "<!-- gone -->"
+
+
+def gone_html(target, label):
+    e = lambda s: html.escape(str(s), quote=True)
+    return ('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Page déplacée | Abracadeal</title>'
+            f'<link rel="canonical" href="{e(target)}"><meta http-equiv="refresh" content="0; url={e(target)}">'
+            f'<script>location.replace({json.dumps(target)})</script></head><body>'
+            f'<p>Cette page n’est plus disponible. <a href="{e(target)}">{e(label)}</a></p></body></html>\n{GONE_MARK}\n')
+
+
+def is_gone(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return GONE_MARK in f.read()
+    except OSError:
+        return False
+
+
 def write_if_changed(path, content):
     old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
     if old != content:
@@ -1274,11 +1297,18 @@ def write_hubs(pages):
         folder = os.path.join(HUBS, *rel.split("/")) if rel else HUBS
         keep.add(os.path.normpath(folder))
         changed[rel] = write_if_changed(os.path.join(folder, "index.html"), content)
-    # Supprime les pages catégories / villes qui n'ont plus lieu d'être (-> 404)
+    # Pages catégories / villes qui n'ont plus lieu d'être : redirection vers la page parente (plus de 404, 30/11/2026)
     for dirpath, dirnames, filenames in os.walk(HUBS, topdown=False):
         norm = os.path.normpath(dirpath)
         if norm not in keep and "index.html" in filenames:
-            os.remove(os.path.join(dirpath, "index.html"))
+            idx = os.path.join(dirpath, "index.html")
+            if not is_gone(idx):
+                rel = os.path.relpath(dirpath, HUBS).replace(os.sep, "/")
+                parts = rel.split("/")
+                parent = "/".join(parts[:-1])
+                while parent and parent not in pages:
+                    parent = "/".join(parent.split("/")[:-1])
+                write_if_changed(idx, gone_html(hub_rel_url(parent), "Voir les annonces"))
         if norm != os.path.normpath(HUBS) and not os.listdir(dirpath):
             os.rmdir(dirpath)
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -1375,7 +1405,7 @@ def main():
     listings = active_listings()
     unavailable = unavailable_listings()
     os.makedirs(ROOT, exist_ok=True)
-    existing = [n for n in os.listdir(ROOT) if os.path.isdir(os.path.join(ROOT, n))]
+    existing = [n for n in os.listdir(ROOT) if os.path.isdir(os.path.join(ROOT, n)) and not is_gone(os.path.join(ROOT, n, "index.html"))]
     # Garde-fou : si Supabase renvoie soudain beaucoup moins d'annonces (panne, règle d'accès modifiée),
     # on ne supprime pas tout le site d'un coup. Forcer avec ABRACA_ALLOW_MASS_REMOVAL=1.
     still = len(listings) + len(set(unavailable) & set(existing))
@@ -1458,9 +1488,35 @@ def main():
 
     removed = 0
     for name in os.listdir(ROOT):
-        if os.path.isdir(os.path.join(ROOT, name)) and name not in keep:
-            shutil.rmtree(os.path.join(ROOT, name))
-            removed += 1
+        folder = os.path.join(ROOT, name)
+        if not os.path.isdir(folder) or name in keep:
+            continue
+        index = os.path.join(folder, "index.html")
+        if is_gone(index):
+            continue  # redirection déjà en place, gardée
+        # 30/11/2026 : plus de 404 — l'adresse redirige vers la page catégorie (+ ville) la plus proche
+        target, label = SITE + "/", "Voir les annonces sur Abracadeal"
+        try:
+            snap = read_snapshot(index) if os.path.exists(index) else None
+        except Exception:
+            snap = None
+        if snap:
+            ck = snap.get("city_key")
+            for c in (snap.get("cats") or []):
+                if ck and f"{c}/{ck}" in pages and pages[f"{c}/{ck}"][1]:
+                    target, label = hub_url(c, ck), "Voir les annonces similaires"; break
+            else:
+                for c in (snap.get("cats") or []):
+                    if c in pages:
+                        target, label = hub_url(c), "Voir les annonces similaires"; break
+        if re.fullmatch(r"[0-9a-fA-F-]{36}", name):
+            shutil.rmtree(folder)
+            os.makedirs(folder, exist_ok=True)
+            with open(index, "w", encoding="utf-8") as f:
+                f.write(gone_html(target, label))
+        else:
+            shutil.rmtree(folder)
+        removed += 1
     active_ids = {str(it["listing"]["id"]) for it in items}
     write_sitemap([e for e in entries if e[0] in active_ids and os.path.exists(os.path.join(ROOT, e[0], "index.html"))])
     write_hubs(pages)
