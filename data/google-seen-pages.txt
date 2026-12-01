@@ -245,3 +245,4 @@ auto/volvo
 auto/jaguar/xe
 auto/volkswagen/polo
 auto/renault/kadjar
+annonces/voitures-occasion/lille
