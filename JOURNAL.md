@@ -1,3 +1,10 @@
+## 01/12/2026 — AMK Motors, catalogue d’occasion et galeries (ChatGPT)
+
+- La page « Nos véhicules d’occasions » charge la catégorie Odoo 6 et masque les badges vendu/réservé. Le lecteur générique sortait 63 résultats et une photo par véhicule. Nouveau lecteur limité à cette catégorie, pagination explicite, prix et identité recoupés sur chaque fiche, description complète et galerie du produit, déduplication par identifiant photo puis contenu.
+- Trois pages réelles (22 + 22 + 19). Le paramètre ppg=200 ne désactive pas la pagination. Catalogue de 63 fiches, dont 47 marquées vendues/réservées et 16 actives au contrôle. Anthony attendait 15 annonces : le résultat suit les 16 fiches actives de la source actuelle.
+- Test source et reprise locale jusqu’aux 16 fiches, prix/km/dates/description/galeries, identité erronée refusée, bundle et diff vérifiés. Production à blanc v362, 54268 → 54275 : 16/16 complètes, 163 photos, 16 couvertures distinctes, aucun doublon ni échec, cycle terminé. La boîte manque à la source sur certaines fiches. Yaris : une seule image publiée.
+- Fin de cycle ajoutée à l’acquittement des synchronisations pour relire les mises à jour dès le prochain tour. Validation visuelle réservée à Anthony. Aucun import, mail ou changement de prospect.
+
 ## 15/11/2026 — Exclusive GT (ChatGPT)
 
 - Le catalogue Jimdo « En stock » présente plusieurs véhicules dans une même page, chacun suivi de sa propre galerie. Nouveau lecteur borné à cette rubrique, association par identifiant de module, prix comptant, date MEC mensuelle, kilométrage et texte source.
