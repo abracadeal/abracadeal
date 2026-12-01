@@ -3422,3 +3422,10 @@
 ## 30/11/2026 23h45 — Claude : « SEO »
 - Repères « à savoir » pour les 48 pages marque (Audi, Peugeot, Renault, Mercedes, Harley…) + carburants (diesel, essence, électrique, hybride, avec FAQ) + budgets (< 5 000 / 10 000 / 20 000 €). Toutes les pages /auto/ ont maintenant un texte de référence.
 - Point : 16 premiers mails + 14 relances aujourd'hui (7 WeeCars), 2 clics (WeeCars Valenciennes, Ewigo), aucun accord en attente, 712 annonces actives. Mac hors ligne : Search Console / Bing non consultés.
+
+## 01/12/2026 nuit — Claude : tâche de nuit
+- Santé : Actions OK (2 échecs isolés de publication GitHub Pages le 30/11 à 03 h 16 et 18 h 38, rattrapés par les publications suivantes, toutes réussies), 8 flux pros sans erreur ni chute (Sophie Folley : lecture partielle du site, retraits non appliqués comme prévu), modération 29 contrôles / 0 erreur / 0 en attente, 710 annonces en ligne, 9 nouvelles sur 24 h. Prospection 30/11 : 16 envois + 14 relances, 2 clics, 0 réponse, 0 inscription, 1 rebond.
+- SEO : 0 lien interne cassé (1 399 pages, redirections comprises), sitemaps propres (980 URL, aucune absente ni en noindex), 241 pages vues par Google toutes présentes, indexées et à leur propre adresse. Seul doublon de titre : tendances-vendeurs / vendeur-tendances (sans gravité).
+- Corrigé : titre « Abarth 595 595 1.4 … » (modèle en chiffres répété) → vehicle_title (build_share_pages) retire aussi un nombre de 3-4 chiffres répété à la suite (« Peugeot 208 208 » → « Peugeot 208 ») ; « Série 2 2.0 » inchangé. Pages refaites au prochain passage.
+- Repère « à savoir » ajouté pour Volkswagen Polo (seul modèle vu par Google sans repère).
+- Mails : rien à traiter (rapports DMARC, 1 rebond de prospection OVH, pub Bing Places / Windsor).

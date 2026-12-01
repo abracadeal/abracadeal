@@ -500,7 +500,8 @@ def vehicle_title(t):
     out = []
     for i, p in enumerate(str(t or "").split()):
         w = _veh_word(p, i == 0)
-        if out and out[-1].lower() == w.lower() and re.search(r"[a-z]", w, re.I):
+        # 01/12/2026 (nuit) : aussi les modèles en chiffres répétés (« Abarth 595 595 1.4 » → « Abarth 595 1.4 »)
+        if out and out[-1].lower() == w.lower() and (re.search(r"[a-z]", w, re.I) or re.fullmatch(r"\d{3,4}", w)):
             continue
         out.append(w)
     # 14/11/2026 (SEO auto) : « Mercedes GLA Mercedes GLA 200 D » (flux WeeCars Brest) → « Mercedes GLA 200 D »
