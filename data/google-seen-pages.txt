@@ -244,3 +244,4 @@ auto/ford/transit
 auto/volvo
 auto/jaguar/xe
 auto/volkswagen/polo
+auto/renault/kadjar

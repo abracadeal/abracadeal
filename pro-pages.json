@@ -15,6 +15,14 @@
   "active": true,
   "short": "weecars-angers"
  },
+ "52061428-f9ec-4957-9c18-bdd43031064d": {
+  "path": "garage/amkmotors",
+  "name": "Amk Motors",
+  "city": "Lille",
+  "count": 2,
+  "active": true,
+  "short": "amkmotors"
+ },
  "70186b29-e640-4702-8e2b-f1d1483adcaa": {
   "path": "garage/weecars-poitiers",
   "name": "WeeCars Poitiers",
