@@ -5,7 +5,7 @@ OUT = "out/scout"; os.makedirs(OUT, exist_ok=True)
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}")
 async def page_text(p, url):
     try:
-        await p.goto(url, wait_until="networkidle", timeout=45000)
+        await p.goto(url, wait_until="domcontentloaded", timeout=45000)
         await p.wait_for_timeout(1500)
         return await p.content()
     except Exception as e:
@@ -32,8 +32,11 @@ async def main():
         except Exception:
             api = []
         if not api:
-            await p.goto("https://www.bhcar.fr/nos-agences", wait_until="networkidle", timeout=60000)
-            api = await p.evaluate("fetch('/api/agencies-map').then(r=>r.json())")
+            try:
+                r = await p.request.get("https://bhcar.fr/api/agencies-map", timeout=60000)
+                api = await r.json()
+            except Exception as e:
+                print("bhcar api", e); api = []
         for a in api:
             slug = a.get("slug"); out = {"name": a.get("commercialName"), "slug": slug, "city": a.get("locality"), "cp": a.get("postalCode")}
             for url in (f"https://www.bhcar.fr/agence/{slug}", f"https://www.bhcar.fr/nos-agences/{slug}", f"https://www.bhcar.fr/{slug}"):
