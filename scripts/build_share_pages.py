@@ -58,7 +58,7 @@ MAX_HUB_LISTINGS = 120
 MAX_SIMILAR = 6
 UNAVAILABLE_DAYS = 30  # durée de vie de la page « vendue / expirée »
 DEPOSIT_URL = SITE + "/?deposer=1"
-VERSION = "18"  # 27/11/2026 : plus de violet (textes noirs, badge champagne)  # 18/11/2026 : aperçus à 1200 px de large (Facebook)  # 14/11/2026 : émojis retirés des descriptions de pros  # 14/11/2026 (SEO auto) : pictogramme au lieu de l’émoji punaise, titres marque+modèle dédoublonnés  # 12/11/2026 (SEO auto) : titre Google raccourci (mentions commerciales retirées, prix retiré si trop long)  # 12/11/2026 : adresse d’origine gardée avant la redirection (provenance des visites)  # 11/11/2026 : 1re photo servie sous abracadeal.fr (apercu.jpg) pour Google Images  # 03/11/2026 : grande ville de l’agglomération dans le titre. À incrémenter pour forcer la régénération de toutes les pages
+VERSION = "19"  # 04/12/2026 : descriptions Google complétées (≥ 120 caractères)  # 27/11/2026 : plus de violet (textes noirs, badge champagne)  # 18/11/2026 : aperçus à 1200 px de large (Facebook)  # 14/11/2026 : émojis retirés des descriptions de pros  # 14/11/2026 (SEO auto) : pictogramme au lieu de l’émoji punaise, titres marque+modèle dédoublonnés  # 12/11/2026 (SEO auto) : titre Google raccourci (mentions commerciales retirées, prix retiré si trop long)  # 12/11/2026 : adresse d’origine gardée avant la redirection (provenance des visites)  # 11/11/2026 : 1re photo servie sous abracadeal.fr (apercu.jpg) pour Google Images  # 03/11/2026 : grande ville de l’agglomération dans le titre. À incrémenter pour forcer la régénération de toutes les pages
 FIELDS = ("id,owner_id,title,description,price,city,postal_code,category,seller_type,source,item_condition,"
           "vehicle_make,vehicle_model,vehicle_year,mileage,fuel,transmission,crit_air,"
           "created_at,updated_at,expires_at,listing_photos(storage_path,position)")
@@ -565,6 +565,16 @@ def seo_clean_title(title):
 def seo_title(listing, meta):
     """Titre Google : titre du vendeur + infos clés absentes du titre (marque, modèle, version, année, km)."""
     title = seo_clean_title(display_title(listing))
+    # 04/12/2026 (audit) : groupe de mots répété collé (« Range Rover Evoque Range Rover Evoque 2.0… ») → une seule fois,
+    # et titre d'import très long (version complète) coupé proprement à ~60 caractères pour Google.
+    for _ in range(3):
+        t2 = re.sub(r"\b((?:\S+\s+){1,4}?\S+)\s+\1\b", r"\1", title, flags=re.I)
+        if t2 == title:
+            break
+        title = t2
+    if len(title) > 60:
+        cut = title[:60].rsplit(" ", 1)[0].rstrip(" ,;:-–·/")
+        title = cut if len(cut) >= 25 else title
     low = title.lower()
     extra = []
     vm = meta["vmeta"] or {}
@@ -749,7 +759,7 @@ def human_redirect(target):
 
 
 HEADER = ('<header class="site"><div class="in"><a class="brand" href="/" aria-label="Accueil Abracadeal">'
-          '<img src="/icon-192.png" alt="" width="38" height="38"><span><strong>Abracadeal</strong><small>Achetez - Vendez</small></span></a>'
+          '<img src="/icon-192.png" alt="Logo Abracadeal" width="38" height="38"><span><strong>Abracadeal</strong><small>Achetez - Vendez</small></span></a>'
           '<a class="dep" href="/?deposer=1" rel="nofollow">Déposer une annonce</a></div></header>')
 
 
@@ -788,6 +798,10 @@ def page_head(title, desc, url, robots="index,follow,max-image-preview:large", o
     desc = str(desc or "")
     if len(desc) > 155:
         desc = desc[:154].rsplit(" ", 1)[0].rstrip(" ,;:.–-") + "…"
+    if len(desc) < 120:  # 04/12/2026 (audit Bing) : complément pour atteindre une longueur utile
+        desc = (desc.rstrip("… ") + ". Comparez les prix et contactez directement les vendeurs sur Abracadeal.").replace("..", ".")
+        if len(desc) > 158:
+            desc = desc[:154].rsplit(" ", 1)[0].rstrip(" ,;:.–-") + "…"
     og = (f'<meta property="og:image" content="{e(og_image)}">\n'
           f'<meta name="twitter:card" content="summary_large_image">\n') if og_image else ""
     return f"""<!doctype html>
@@ -863,6 +877,8 @@ def page_html(listing, size, crumbs, ref_suffix="", similar=()):
     desc_src = " ".join(text.split())
     meta_desc = " · ".join(x for x in (title, price, place, spec_txt, desc_src) if x)
     meta_desc = (meta_desc[:155].rsplit(" ", 1)[0] + "…") if len(meta_desc) > 158 else meta_desc
+    if len(meta_desc) < 120:  # 04/12/2026 (audit Bing : descriptions trop courtes) : complément quand l'annonce a peu de texte
+        meta_desc += f". {cat} sur Abracadeal : photos, détails et contact direct avec le vendeur."
     if ref_suffix:
         meta_desc = (meta_desc[:140].rsplit(" ", 1)[0] if len(meta_desc) > 140 else meta_desc) + ref_suffix
     photos = photo_urls(listing)

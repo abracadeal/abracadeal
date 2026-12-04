@@ -3436,3 +3436,8 @@
 - Corrigé : titre « Abarth 595 595 1.4 … » (modèle en chiffres répété) → vehicle_title (build_share_pages) retire aussi un nombre de 3-4 chiffres répété à la suite (« Peugeot 208 208 » → « Peugeot 208 ») ; « Série 2 2.0 » inchangé. Pages refaites au prochain passage.
 - Repère « à savoir » ajouté pour Volkswagen Polo (seul modèle vu par Google sans repère).
 - Mails : rien à traiter (rapports DMARC, 1 rebond de prospection OVH, pub Bing Places / Windsor).
+
+## 04/12/2026 15h40 — Claude : audit SEO (Bing « méta descriptions trop courtes »)
+- Audit des 1 054 pages indexables : 32 descriptions < 120 caractères (28 annonces avec peu de texte, aide, règles de diffusion, cookies, rubrique Mode). Corrigé à la source : annonce < 120 car. → complément « {Catégorie} sur Abracadeal : photos, détails et contact direct avec le vendeur » ; pages catégories/villes/pros (page_head) < 120 → « Comparez les prix et contactez directement les vendeurs » ; aide et règles réécrites. VERSION 19 (régénère toutes les annonces).
+- Titres d'annonces : groupe de mots répété supprimé (« Range Rover Evoque Range Rover Evoque … ») et titre d'import trop long coupé à ~60 car. ; logo d'en-tête avec texte alternatif (1 038 images sans alt).
+- Vérifié OK : 0 page sans description, 0 description trop longue, titres en double = pages courtes avec canonical vers la page garage (normal). AMK Motors : 16 véhicules en ligne.
