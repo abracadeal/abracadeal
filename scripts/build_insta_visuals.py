@@ -83,6 +83,13 @@ def nice_title(t):
         t = " ".join(w if any(c.isdigit() for c in w) or (len(w) <= 3 and w.isalpha() and w.upper() not in small) or (len(w) <= 3 and not w.isalpha())
                      else (w.lower() if w.upper() in small else w.capitalize()) for w in t.split())
         t = t[:1].upper() + t[1:]
+    # 04/12/2026 : groupe de mots répété collé (« BMW X5 X5 xDrive45e », « Range Rover Evoque Range Rover Evoque ») → une fois
+    for _ in range(3):
+        t2 = re.sub(r"\b((?:\S+\s+){0,4}?\S+)\s+\1\b", r"\1", t, flags=re.I)
+        if t2 == t:
+            break
+        t = t2
+    t = re.sub(r"^Yoyota\b", "Toyota", t, flags=re.I)
     return t
 
 
