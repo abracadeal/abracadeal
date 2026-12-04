@@ -1,0 +1,21 @@
+name: Repérage agences réseaux (Claude)
+on:
+  workflow_dispatch:
+    inputs:
+      networks: {description: "réseaux (vide = tous)", required: false, default: ""}
+      script: {description: "script à lancer", required: false, default: "scripts/scout/capture.py"}
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install playwright requests && python -m playwright install --with-deps chromium
+      - run: python ${{ inputs.script }} ${{ inputs.networks }}
+      - name: Publier le résultat sur la branche scout
+        run: |
+          git config user.name "abracadeal-bot"; git config user.email "bot@abracadeal.fr"
+          git checkout --orphan scout-tmp && git rm -rq --cached . && git add -f out/scout && git commit -qm "scout $(date -u +%FT%TZ)" && git push -f origin scout-tmp:scout
