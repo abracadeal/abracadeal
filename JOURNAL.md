@@ -3455,3 +3455,9 @@
 - Search Console : 1 040 pages indexées / 263 non indexées. Pages en attente vérifiées : WeeCars Poitiers, Finistère ×2, Val-de-Marne, Macan, GT-R, M2, Classe E → toutes indexées ; indexation demandée pour garage/weecars-poitiers et garage/amkmotors.
 - 404 restantes : /annonce/ (dossier sans page) → redirection vers /annonces/ ; l'annonce c0b58f14 a déjà sa redirection. Soft 404 : /pro.html ouvert sans vitrine → redirige vers /professionnel/. Validation des corrections lancée dans Search Console.
 - TransakAuto : 41 agences lisibles (40 avec aperçu), 39 « generic » (adresse auto-gestion devinée fausse ou sans stock), 90 encore à tester. 3e passe de repérage lancée (vrai site de chaque agence + Agency Car, AutoEasy, Simplicicar, JVVA).
+
+## 05/12/2026 16h — Claude : fin tâche de nuit (réseaux) + Search Console
+- Search Console : validation des corrections lancée sur « Introuvable (404) » (/annonce/ → /annonces/, annonce c0b58f14 déjà redirigée) et « Soft 404 » (pro.html sans id → /garage/, l'annuaire complet ; /professionnel/ n'est qu'un ancien annuaire à 1 pro, pas dans le sitemap). « Bloquée par robots.txt » (120) = doublons voulus /?annonce= + admin : normal, rien à changer.
+- Agency Car (même plateforme Spider VO que WeeCars, stock /260/vehicules/?stock=<id>) : 22 agences ajoutées en prospection, priorité 10, email de l'agence, page stock de l'agence comme source (vérifié : Aix = 68 véhicules). Laval existait déjà (mail parti) : page stock + priorité ajoutées.
+- TransakAuto : pas de site propre par agence (13 renvoient à la racine auto-gestion.net) → on reste sur l'existant.
+- Simplicicar (Cannes, Nice…) : formulaire seulement, aucun email ; AutoEasy et Je Vends Votre Auto : aucun email d'agence publié. Pas importés.
