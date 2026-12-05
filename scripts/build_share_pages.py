@@ -32,6 +32,7 @@ import os
 import re
 import shutil
 import sys
+import time
 import unicodedata
 import urllib.parse
 import abraca_gzip  # noqa: F401  (21/11/2026 : lectures Supabase compressées)
@@ -1348,6 +1349,24 @@ def write_sitemap(entries):
     write_if_changed(SITEMAP, "\n".join(lines) + "\n")
 
 
+RETRY_IMG = set()
+_LOGO_MD5 = None
+
+
+def logo_jpg(folder):
+    """05/12/2026 : vrai si apercu.jpg est le logo par défaut (photo de l'annonce pas récupérée)."""
+    global _LOGO_MD5
+    jpg = os.path.join(folder, "apercu.jpg")
+    if not os.path.exists(jpg):
+        return False
+    if _LOGO_MD5 is None:
+        try:
+            _LOGO_MD5 = hashlib.md5(to_jpeg(fetch(DEFAULT_PHOTO))[0]).hexdigest()
+        except Exception:
+            _LOGO_MD5 = "aa135a1f17b37e92992d160d72499651"
+    return hashlib.md5(open(jpg, "rb").read()).hexdigest() in (_LOGO_MD5, "aa135a1f17b37e92992d160d72499651")
+
+
 def jpeg_for(lid, src, folder, img_sig):
     """Réutilise l'aperçu existant si la photo principale n'a pas changé (évite de le retélécharger)."""
     index, jpg = os.path.join(folder, "index.html"), os.path.join(folder, "apercu.jpg")
@@ -1356,11 +1375,19 @@ def jpeg_for(lid, src, folder, img_sig):
             return None, im.size
     if FIXTURE:
         return placeholder_jpeg()
-    try:
-        return to_jpeg(fetch(src))
-    except Exception as exc:  # photo illisible : on retombe sur la photo par défaut
-        print(f"photo {lid}: {exc}", file=sys.stderr)
-        return to_jpeg(fetch(DEFAULT_PHOTO))
+    # 05/12/2026 : 171 annonces avaient le logo en photo principale (photo R2 momentanément illisible au moment du build,
+    # jamais retentée). 3 essais espacés ; en cas d'échec, logo provisoire marqué « img:retry » → nouvel essai au build suivant.
+    last = None
+    for attempt in range(3):
+        try:
+            if attempt:
+                time.sleep(attempt)
+            return to_jpeg(fetch(src))
+        except Exception as exc:
+            last = exc
+    print(f"photo {lid}: {last}", file=sys.stderr)
+    RETRY_IMG.add(lid)
+    return to_jpeg(fetch(DEFAULT_PHOTO))
 
 
 def similar_for(cats, ckey, items, exclude=None, n=MAX_SIMILAR):
@@ -1460,8 +1487,13 @@ def main():
         sig = hashlib.sha256(json.dumps([VERSION, photos, payload, it["crumbs"], ref, sim_sig, PRO_PAGES.get(str(listing.get("owner_id") or ""))], sort_keys=True, default=str).encode()).hexdigest()[:16]
         img_sig = hashlib.sha256(("w1200|" + src).encode()).hexdigest()[:16]  # 18/11/2026 : « w1200| » = aperçus refaits à 1200 px de large
         index = os.path.join(folder, "index.html")
-        if os.path.exists(index) and f"<!-- sig:{sig} -->" in open(index, encoding="utf-8").read():
-            continue
+        if os.path.exists(index):
+            cur = open(index, encoding="utf-8").read()
+            retry = "<!-- img:retry -->" in cur or bool(photos and logo_jpg(folder))
+            if f"<!-- sig:{sig} -->" in cur and not retry:
+                continue
+            if retry and f"<!-- img:{img_sig} -->" in cur:  # logo à la place de la photo : on retélécharge
+                open(index, "w", encoding="utf-8").write(cur.replace(f"<!-- img:{img_sig} -->", "<!-- img:retry -->"))
         try:
             jpeg, size = jpeg_for(lid, src, folder, img_sig)
         except Exception as exc:
@@ -1474,7 +1506,7 @@ def main():
                 f.write(jpeg)
         with open(index, "w", encoding="utf-8") as f:
             f.write(page_html(listing, size, it["crumbs"], ref, similar)
-                    + f"<!-- sig:{sig} -->\n<!-- img:{img_sig} -->\n<!-- snap:{snapshot(it)} -->\n")
+                    + f"<!-- sig:{sig} -->\n<!-- img:{'retry' if lid in RETRY_IMG else img_sig} -->\n<!-- snap:{snapshot(it)} -->\n")
         made += 1
 
     # Annonces vendues / expirées depuis moins de 30 jours : page « plus disponible » (noindex), hors sitemap
