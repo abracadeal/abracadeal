@@ -3450,3 +3450,8 @@
 - **BH Car (93 agences)** : liste lue (API `bhcar.fr/api/agencies-map`), mais aucune adresse e-mail publique (formulaire de contact seulement) → non ajoutées.
 - **Agency Car** (plateforme Spider VO comme WeeCars), **Je Vends Votre Auto** (catalogue jvva.autodepot.fr), **AutoEasy**, **Simplicicar** : listes non lisibles en l'état → à reprendre. L'Agence Automobilière et Via Automobile : adresses de site à retrouver.
 - À faire quand le 1er TransakAuto s'inscrit : ajouter « transakauto » dans networkOf/trustLine du prospect-mailer.
+
+## 05/12/2026 15h30 — Claude : reprise tâche de nuit + Search Console (Mac en ligne)
+- Search Console : 1 040 pages indexées / 263 non indexées. Pages en attente vérifiées : WeeCars Poitiers, Finistère ×2, Val-de-Marne, Macan, GT-R, M2, Classe E → toutes indexées ; indexation demandée pour garage/weecars-poitiers et garage/amkmotors.
+- 404 restantes : /annonce/ (dossier sans page) → redirection vers /annonces/ ; l'annonce c0b58f14 a déjà sa redirection. Soft 404 : /pro.html ouvert sans vitrine → redirige vers /professionnel/. Validation des corrections lancée dans Search Console.
+- TransakAuto : 41 agences lisibles (40 avec aperçu), 39 « generic » (adresse auto-gestion devinée fausse ou sans stock), 90 encore à tester. 3e passe de repérage lancée (vrai site de chaque agence + Agency Car, AutoEasy, Simplicicar, JVVA).
