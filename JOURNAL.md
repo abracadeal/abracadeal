@@ -3468,3 +3468,12 @@
 - Groupes rejoints (moto/scooter, il n'y en avait aucun) : Le boncoin des motards, Vente des motos d'occasion, Moto Avendre, Moto à Vendre (PACA), Ventes occasion scooter moto 50cc, vente de scooteur pièce ou échange, scooter a vendre, achat vente scoot et 50 à petit prix. Le profil est déjà dans ~55 groupes auto et ~60 immo.
 - Beaucoup de groupes auto sont au format « Achats et ventes » seulement (59, Occitanie/NA, BMW France, Achat et vente automobile FRANCE, AUTO-OCCASION DE FRANCE, IMMOBILIER COTE D'AZUR 06) : pas de post texte possible.
 - Bug corrigé en route : 171 annonces avaient le logo Abracadeal en photo principale / aperçu Facebook (photo R2 ratée au build, jamais retentée). build_share_pages : 3 essais + nouvel essai à chaque build ; 0 logo restant.
+
+## 06/12/2026 17h30 — Claude : groupes Facebook, jour 2 (5 posts, tous en ligne directement)
+- Tesla Model Y Ewigo Venerque → « Voiture d'occasion automatique en vente » (14 K)
+- Harley Softail Standard WeeCars Brest → « Vente des motos d'occasion » (186 K)
+- Scooter BMW C600 Sport WeeCars Brest → « Moto Avendre » (48 K)
+- Château Bérenx (64) → « Annonces 64 - Pyrénées-Atlantiques »
+- BMW 435d Cabriolet La Crèche (79) → « Voitures D'occasion à Vendre En France »
+- Groupes texte+lien OK : aussi « Immobilier Pyrénées Atlantiques (64) ». Format « Vendre un article » seulement : Le boncoin des motards, scooter a vendre, vente de scooteur, Achat vente véhicule occasion.
+- Déjà postés (ne pas reposter) : Kadjar 9478bae7, Q2 5892ab85, 3008 e389b38f, BMW 320i c383a846, T3 Nice 5d5e6369, Tesla 0085b57e, Harley 022127f2, C600 77e756be, château ababb6ea, 435d 3947776f.
