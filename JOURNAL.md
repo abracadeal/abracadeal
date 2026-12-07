@@ -3477,3 +3477,7 @@
 - BMW 435d Cabriolet La Crèche (79) → « Voitures D'occasion à Vendre En France »
 - Groupes texte+lien OK : aussi « Immobilier Pyrénées Atlantiques (64) ». Format « Vendre un article » seulement : Le boncoin des motards, scooter a vendre, vente de scooteur, Achat vente véhicule occasion.
 - Déjà postés (ne pas reposter) : Kadjar 9478bae7, Q2 5892ab85, 3008 e389b38f, BMW 320i c383a846, T3 Nice 5d5e6369, Tesla 0085b57e, Harley 022127f2, C600 77e756be, château ababb6ea, 435d 3947776f.
+
+## 07/12/2026 13h30 — Claude : groupes Facebook, jour 3
+- Range Rover Velar (Angers) → « Vente de véhicules d'occasion en France » ; DS 7 E-Tense (Venerque) → « véhicules occasion sud de la France » ; Tiguan Allspace (Angers) → « Voiture d'occasion automatique en vente » ; 308 SW (Brest) → « VENTE VÉHICULES D'OCCASION (FRANCE) » (admin) ; rez-de-maison Mouans-Sartoux → « IMMOBILIER CANNES, NICE & alentours » (admin).
+- Déjà postés en plus : fd82c2a4, 66bc1234, b7f1fe7d, 67aeeb23, 0e20c354.
