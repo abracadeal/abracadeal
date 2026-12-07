@@ -27,7 +27,7 @@
   "path": "garage/weecars-poitiers",
   "name": "WeeCars Poitiers",
   "city": "La Crèche",
-  "count": 81,
+  "count": 82,
   "active": true,
   "short": "weecars-poitiers"
  },
@@ -90,7 +90,7 @@
   "path": "garage/ewigo-venerque",
   "name": "Ewigo Venerque",
   "city": "Venerque",
-  "count": 62,
+  "count": 63,
   "active": true,
   "short": "ewigo-venerque"
  }
