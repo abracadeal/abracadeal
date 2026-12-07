@@ -3500,3 +3500,14 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - 1,1 k pages indexées (1 040 la semaine dernière), 284 non indexées. 404 / soft 404 / erreurs de redirection : validations en cours.
 - Régression corrigée : le 04/12, 21 pages déjà proposées à Google (Tesla Model Y, DS 7 E-Tense, DS 3/4, Tiguan Allspace, T-Roc, XC40, Ibiza, Cadillac, Hummer…, voitures et immobilier à Cannes) étaient repassées en « noindex » en tombant sous 3 annonces (pas dans data/google-seen-pages.txt). Désormais : une page déjà en « index,follow » le reste dès 1 annonce (build_auto_seo_pages : STICKY ; build_share_pages : STICKY_INDEX) + ajout des 23 pages à google-seen-pages.txt. Vérifié après build : en index et dans le sitemap. Marseille (0 annonce) reste en noindex, comme toujours.
 - Restent normaux : 120 bloquées par robots.txt (doublons /?annonce= + admin), noindex des pages admin, 52 « détectées » et 47 « explorées » non indexées (annonces récentes, Google les traite petit à petit).
+
+## 07/12/2026 soir — Claude : groupes Facebook (passage de 18h, 6 posts, espacés de 3 min)
+- Kawasaki Z H2 (WeeCars Brest) → « Vente des motos d'occasion » (5419628704764156) — en ligne
+- Maison avec piscine Escos (64) → « Annonces 64 - Pyrénées-Atlantiques » — en ligne
+- Fiat Panda Cross hybride (Ewigo Venerque) → « ACHAT VENTE VOITURES TOULOUSE » (1660405754835887) — en ligne
+- VW Golf 8.5 GTI Clubsport (WeeCars Angers) → « Voitures D'occasion à Vendre En France » (voituresconomiquesdoccasion) — en ligne
+- Citroën C5 Aircross PHEV (WeeCars Bordeaux Est) → « Ventes de voitures bonne occasion d France » (314944224976573, 23,6 K) — en attente admin
+- Renault Scénic 7 places EDC (WeeCars Brest) → « Voitures d'occasion Bonne Affaire France Bretagne Breizh » (125386294832232 = groupe Bretagne, Brest/Fougères/Vitré) — en ligne
+- Déjà postés en plus : 3c473327, 01eb7ded, 81704d5e, 90134035, 477456cc, 31f4bb03.
+- Groupes rejoints le 07/12 testés : formulaire « Vendre un article » seulement → Voiture d'occasion 49 (voituredoccasion49), Vente voitures occasion 49/85/79 (1503005816629470), Voiture Auto Moto (79) (505195463207795), Tout A Vendre En Bretagne (1148997451902456), les ventes gironde 33/47 (415852035129568), vente ou échange 59/62 (1735102423439984). « vente de voitures d'occasions de toutes marques » (474653990884718, 95 K) accepte le texte mais groupe basé à Abidjan → pas pour nous.
+- Astuce aperçu : taper d'abord le lien seul + espace (l'aperçu photo se charge), puis cmd+↑ pour écrire le texte au-dessus et cmd+↓ pour la ligne d'invitation. L'aperçu s'affiche sous le texte, il faut faire défiler la fenêtre pour le voir. Aucun avertissement Facebook.
