@@ -3481,3 +3481,7 @@
 ## 07/12/2026 13h30 — Claude : groupes Facebook, jour 3
 - Range Rover Velar (Angers) → « Vente de véhicules d'occasion en France » ; DS 7 E-Tense (Venerque) → « véhicules occasion sud de la France » ; Tiguan Allspace (Angers) → « Voiture d'occasion automatique en vente » ; 308 SW (Brest) → « VENTE VÉHICULES D'OCCASION (FRANCE) » (admin) ; rez-de-maison Mouans-Sartoux → « IMMOBILIER CANNES, NICE & alentours » (admin).
 - Déjà postés en plus : fd82c2a4, 66bc1234, b7f1fe7d, 67aeeb23, 0e20c354.
+
+## 07/12/2026 14h — Claude : vues gonflées par les robots Facebook
+- Anthony : « à chaque post, le même nombre de visites ». Vérifié : juste après chaque post, 6 à 8 « vues » en 2 s, chacune avec un nouvel identifiant, même sur des posts en attente de validation → robots de Facebook qui ouvrent le lien avec un vrai navigateur (non filtrés par abracaIsRobot). Sur les 15 annonces postées : 183 vues dont 105 dans la 1re minute et demie (robots), 78 ensuite, 0 clic téléphone / message.
+- Corrigé : window.abracaWhenHuman (visit-source) — vue d'annonce, visite du site et du showroom comptées seulement à la 1re action humaine (doigt, souris qui bouge, molette, clavier, défilement) ou après 15 s sur la page visible. index-main.js et pro.html.
