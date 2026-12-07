@@ -246,3 +246,27 @@ auto/jaguar/xe
 auto/volkswagen/polo
 auto/renault/kadjar
 annonces/voitures-occasion/lille
+# 07/12/2026 : pages vues par Google puis passées en noindex le 04/12 (Search Console « Exclue par la balise noindex ») → remises en index
+auto/tesla/model-y
+auto/seat/ibiza
+auto/citroen/c4-cactus
+auto/volvo/xc40
+auto/ds/ds-7-crossback-e-tense
+auto/ds/ds-4
+auto/ds/ds-3
+auto/mg-motor/mg3
+auto/jaguar/f-pace
+auto/volkswagen/tiguan-allspace
+auto/volkswagen/california
+auto/hummer
+auto/volkswagen/combi
+auto/dodge/ram
+auto/volkswagen/t-roc
+auto/volkswagen/caddy
+auto/iveco
+auto/cadillac
+auto/chevrolet
+annonces/immobilier/marseille
+annonces/voitures-occasion/marseille
+annonces/immobilier/cannes
+annonces/voitures-occasion/cannes

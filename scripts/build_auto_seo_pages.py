@@ -243,6 +243,18 @@ def google_seen():
         with open(os.path.join(BASE,"data","google-seen-pages.txt"),encoding="utf-8") as f:
             return {l.strip().strip("/") for l in f if l.strip() and not l.startswith("#")}
     except OSError: return set()
+def already_indexable():
+    """07/12/2026 (Search Console : Tesla Model Y, DS 7 E-Tense, Tiguan Allspace… passés en « noindex » le 04/12 en
+    retombant sous 3 annonces) : une page /auto/ déjà en « index,follow » (déjà proposée à Google) le reste dès 1 annonce."""
+    out=set()
+    for dp,_,files in os.walk(ROOT):
+        if "index.html" in files:
+            try:
+                with open(os.path.join(dp,"index.html"),encoding="utf-8") as f: head=f.read(4000)
+            except OSError: continue
+            if '<meta name="robots" content="index,follow"' in head:
+                out.add(os.path.relpath(dp,BASE).replace(os.sep,"/").strip("/"))
+    return out
 def alert_cta(q=None,cat="vehicules",prix=None,label=""):
     """21/11/2026 (Anthony : « il faut inciter à s'inscrire ») : bouton « Prévenez-moi » → /?alerte=1… (inscription puis alerte pré-remplie)."""
     params={"alerte":"1","cat":cat}
@@ -393,7 +405,7 @@ def main():
     for l in rows:
         mk=nice_make(l.get("vehicle_make")); md=(l.get("vehicle_model") or "").strip()
         makes.setdefault(mk,{}).setdefault(md,[]).append(l)
-    pages={}; specs={}; EXTRA={}; SEEN=google_seen(); ALERT={"":alert_cta(label="de voitures d’occasion")}
+    pages={}; specs={}; EXTRA={}; SEEN=google_seen(); STICKY=already_indexable(); ALERT={"":alert_cta(label="de voitures d’occasion")}
     # 21/11/2026 : lien vers le guide d'achat depuis l'accueil Auto
     EXTRA[""]=('<h2>Conseils</h2><p><a href="/conseils/acheter-voiture-occasion.html">Acheter une voiture d’occasion : les 10 points à vérifier</a></p>',False)
     make_links=[(m,f"/auto/{slug(m)}/") for m in sorted(makes)]
@@ -487,7 +499,7 @@ def main():
         robots,can="index,follow",None
         ex,has_guide=EXTRA.get(r,("",False))
         # 19/11/2026 (SEO) : une page modèle avec repères (guide) reste indexée dès 1 annonce (Google la montre déjà : Fabia, B-Max…)
-        seen=("auto/"+r) in SEEN
+        seen=("auto/"+r) in SEEN or ("auto/"+r) in STICKY
         if kind=="empty": pass  # page vue par Google, gardée indexée (voir plus haut)
         elif kind!="root" and len(its)<MIN_INDEX and not ((has_guide or seen) and its): robots="noindex,follow"
         elif r in canon: can=f'{SITE}/auto/{canon[r]+"/" if canon[r] else ""}'

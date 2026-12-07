@@ -1211,7 +1211,25 @@ def _google_seen():
             return {l.strip().strip("/") for l in f if l.strip() and not l.startswith("#")}
     except OSError:
         return set()
+
+def _already_indexable(subdir):
+    """07/12/2026 (Search Console : Tesla Model Y, DS 7 E-Tense, voitures à Cannes… passées en « noindex » le 04/12 en
+    retombant sous 3 annonces) : une page déjà proposée à Google (fichier actuel en « index,follow ») le reste tant
+    qu'elle a au moins 1 annonce. Anthony : ne jamais retirer de Google une page qu'il a déjà vue."""
+    out = set()
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    for dp, _, files in os.walk(os.path.join(root, subdir)):
+        if "index.html" in files:
+            try:
+                with open(os.path.join(dp, "index.html"), encoding="utf-8") as f:
+                    head = f.read(4000)
+            except OSError:
+                continue
+            if '<meta name="robots" content="index,follow"' in head:
+                out.add(os.path.relpath(dp, root).replace(os.sep, "/").strip("/"))
+    return out
 GOOGLE_SEEN = _google_seen()
+STICKY_INDEX = _already_indexable("annonces")
 HUB_PRIORITY = {"root": 100, "cat": 90, "cat+agglo": 70, "cat+commune": 60, "cat+dept": 50, "agglo": 45, "commune": 40, "dept": 30}
 
 
@@ -1243,7 +1261,7 @@ def dedupe_hubs(pages, meta):
         content, indexable = pages[rel]
         if not indexable:
             continue
-        if len(ids) < MIN_HUB_INDEX and not (ids and ("annonces/" + rel) in GOOGLE_SEEN):
+        if len(ids) < MIN_HUB_INDEX and not (ids and (("annonces/" + rel) in GOOGLE_SEEN or ("annonces/" + rel) in STICKY_INDEX)):
             content = content.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,follow">', 1)
             pages[rel] = (content, False)
         elif rel in canon:
