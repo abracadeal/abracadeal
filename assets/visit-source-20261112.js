@@ -16,6 +16,28 @@
       return /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|bingpreview|google-inspectiontool|chrome-lighthouse|phantomjs|puppeteer|playwright|selenium/i.test(navigator.userAgent || '');
     } catch (_) { return false; }
   };
+  /* 07/12/2026 (Anthony : « à chaque post Facebook, toujours le même nombre de visites, c'est bizarre ») :
+     juste après chaque publication, 6 à 8 « vues » arrivaient en 2 secondes, même sur des posts encore en attente
+     de validation (personne ne les voyait) : ce sont les robots de Facebook qui ouvrent le lien avec un vrai
+     navigateur. Une vue / visite n'est comptée qu'à la 1re action humaine (doigt, souris, molette, clavier,
+     défilement) ou après 15 s passées sur la page visible. */
+  window.abracaWhenHuman = function (cb) {
+    var done = false, t0 = null, visMs = 0, timer = null;
+    var evs = ['pointerdown', 'touchstart', 'wheel', 'keydown', 'scroll', 'mousemove'];
+    function fire() { if (done) return; done = true; cleanup(); try { cb(); } catch (_) {} }
+    function cleanup() { evs.forEach(function (e) { window.removeEventListener(e, onEv, true); }); document.removeEventListener('visibilitychange', onVis); if (timer) clearInterval(timer); }
+    var lastXY = null;
+    function onEv(e) {
+      if (e.type === 'mousemove') { var xy = e.clientX + ',' + e.clientY; if (lastXY === null) { lastXY = xy; return; } if (xy === lastXY) return; }
+      if (e.type === 'scroll' && !(window.scrollY > 40)) return;
+      fire();
+    }
+    function onVis() { if (document.visibilityState === 'visible') t0 = Date.now(); else if (t0) { visMs += Date.now() - t0; t0 = null; } }
+    evs.forEach(function (e) { window.addEventListener(e, onEv, { capture: true, passive: true }); });
+    document.addEventListener('visibilitychange', onVis);
+    if (document.visibilityState === 'visible') t0 = Date.now();
+    timer = setInterval(function () { var ms = visMs + (t0 ? Date.now() - t0 : 0); if (ms >= 15000) fire(); }, 1000);
+  };
   window.abracaVisitOrigin = function () {
     try {
       var q = new URLSearchParams(location.search);
