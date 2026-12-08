@@ -3534,3 +3534,13 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - 10 derniers jours : ~25 premiers mails/jour, ~1 clic/jour, 0 réponse. Presque tous les envois depuis le 05/12 = TransakAuto (priorité 10, plus anciens que Agency Car dans la file) : 68 envoyés, 1 clic (1,5 %). Pour comparer : WeeCars 34 envoyés, 7 clics (21 %), 2 inscrits.
 - Agency Car (22 agences, même plateforme que WeeCars, aperçus prêts) attendait derrière : TransakAuto restant passé en priorité 5 → Agency Car part en premier dès maintenant.
 - 14h30 : Ewigo = meilleur réseau après WeeCars (68 envoyés, 10 clics = 15 %, Ewigo Venerque déjà client, ligne « votre réseau est déjà là » dans le mail). 53 agences Ewigo jamais envoyées (36 jamais vérifiées) passées en priorité 10 ; + 45 agences Ewigo absentes ajoutées depuis ewigo.com/points-de-vente (dont Brest, Poitiers, Limoges, Quimper, Perpignan…), priorité 10, site de l'agence en source. File prioritaire : Agency Car (22) puis Ewigo (98), vérification des sites cette nuit.
+
+## 08/12/2026 soir — Claude : groupes Facebook (passage de 18h, 6 posts espacés de 3 min, aucun avertissement)
+- Harley-Davidson Electra Glide Limited 2015 (WeeCars Brest) → « Vente des motos d'occasion » (5419628704764156) — en ligne
+- Maison de plain-pied 3 ch. Salies-de-Béarn (64) → « Immobilier Pyrénées Atlantiques (64) » (165823720871122) — en attente admin
+- Nissan Qashqai e-Power Tekna 2025 (WeeCars Brest) → « Voitures d'occasion Bonne Affaire France Bretagne Breizh » (125386294832232) — en ligne
+- Citroën Jumper van aménagé Pössl Summit 640 2025 (Ewigo Venerque) → « ACHAT VENTE VOITURES TOULOUSE » (1660405754835887) — en ligne
+- Renault Clio E-Tech Esprit Alpine 2025 (WeeCars Bordeaux Est) → « véhicules occasion sud de la France » (1124610752037533) — en ligne
+- Tesla Model S Long Range 2020 (Ewigo Venerque) → « Ventes de voitures d'occasions dans le SUD » (1143252783229092, 974 membres) — en attente admin
+- Déjà postés en plus : d8b81800, 1479d434, 2dddd798, a15b1a74, 6732e515, fb9a7aae.
+- Aperçu photo vérifié avant chaque publication (photo du véhicule / de la maison, pas le logo).
