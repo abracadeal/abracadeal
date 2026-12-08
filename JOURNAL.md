@@ -3544,3 +3544,9 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Tesla Model S Long Range 2020 (Ewigo Venerque) → « Ventes de voitures d'occasions dans le SUD » (1143252783229092, 974 membres) — en attente admin
 - Déjà postés en plus : d8b81800, 1479d434, 2dddd798, a15b1a74, 6732e515, fb9a7aae.
 - Aperçu photo vérifié avant chaque publication (photo du véhicule / de la maison, pas le logo).
+
+## 09/12/2026 00h15 — Claude : QUOTA SUPABASE DÉPASSÉ (mail Supabase du 08/12 23h57)
+- Egress 6,46 Go / 5,5 Go → toutes les requêtes du projet coupées (HTTP 402 « exceed_egress_quota ») jusqu'au renouvellement du 12/12, sauf passage en Pro (25 $/mois) ou retrait du plafond. Notre prévision (~4,7 Go) était fausse : la fréquentation venue des groupes Facebook (et leurs robots) a probablement fait grimper la conso depuis le 05/12.
+- Ce qui marche encore : pages statiques (accueil + catalogue via feeds/catalog.json, pages /annonce/, /auto/, /annonces/, /garage/). Ce qui est coupé : connexion, messages, dépôt d'annonce, « Voir le numéro », vitrines dynamiques, envoi des mails de prospection, synchro des stocks, builds share-pages (s'arrêtent sans rien casser : garde-fou + erreur HTTP).
+- Corrigé tout de suite : la fiche dynamique /?annonce= restait vide → retombe sur la page statique de l'annonce (?static=1, photos + détails). Vérifié sur la Tesla Model Y. index-main.js?v=20261209-statique + 718 pages /annonce/ + gabarit build_share_pages.
+- Décision à prendre par Anthony : Pro 25 $/mois tout de suite, ou attendre le 12/12.
