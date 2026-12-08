@@ -3511,3 +3511,14 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Déjà postés en plus : 3c473327, 01eb7ded, 81704d5e, 90134035, 477456cc, 31f4bb03.
 - Groupes rejoints le 07/12 testés : formulaire « Vendre un article » seulement → Voiture d'occasion 49 (voituredoccasion49), Vente voitures occasion 49/85/79 (1503005816629470), Voiture Auto Moto (79) (505195463207795), Tout A Vendre En Bretagne (1148997451902456), les ventes gironde 33/47 (415852035129568), vente ou échange 59/62 (1735102423439984). « vente de voitures d'occasions de toutes marques » (474653990884718, 95 K) accepte le texte mais groupe basé à Abidjan → pas pour nous.
 - Astuce aperçu : taper d'abord le lien seul + espace (l'aperçu photo se charge), puis cmd+↑ pour écrire le texte au-dessus et cmd+↓ pour la ligne d'invitation. L'aperçu s'affiche sous le texte, il faut faire défiler la fenêtre pour le voir. Aucun avertissement Facebook.
+
+## 08/12/2026 matin — Claude : groupes Facebook (passage de 10h30, 6 posts espacés de 3 min, aucun avertissement)
+- Ducati SuperSport S (WeeCars Brest) → « Moto Avendre » (1401822503641538) — en ligne
+- Appartement 3 pièces Nice Masséna → « Immobilier 06 » (786578099291741) — en attente admin
+- Tesla Model Y RWD 2026 (WeeCars Angers) → « Voiture d'occasion automatique en vente » (494798629662202) — en ligne
+- Toyota Corolla hybride 2025 (WeeCars Brest) → « Vente de véhicules d'occasion en France » (1823359754880403) — en ligne
+- Peugeot 3008 MHEV GT 2026 (AMK Motors Lille) → « ACHAT-VENTE-VOITURE-OCCASION - TOUTE LA FRANCE » (182043393749949, 39,5 K) — en ligne (texte+lien OK)
+- Mercedes CLA Shooting Brake 250 e (La Crèche) → « Voitures D'occasion à Vendre En France » (voituresconomiquesdoccasion) — en ligne
+- Déjà postés en plus : 2e1707b5, 103915bb, bb0cb7cf, 22153747, 758b3593, 56d145b6.
+- Groupes utilisés ce matin (ne pas reprendre ce soir) : 1401822503641538, 786578099291741, 494798629662202, 1823359754880403, 182043393749949, voituresconomiquesdoccasion.
+- Écartés : « IMMOBILIER NICE annonces 06 » (4 de nos posts encore en attente admin) et « VENTE VÉHICULES D'OCCASION (FRANCE) » (5,4 K, 1 post en attente) → inutile d'en empiler. 492261971153627 = groupe Pays de la Loire de 413 membres seulement. 822146643095091 (145 K) : posts avec numéros ivoiriens (+225), pas de localisation → probablement pas pour nous.
