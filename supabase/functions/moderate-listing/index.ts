@@ -313,7 +313,10 @@ Deno.serve(async(req)=>{
         for(const p of nowPhotos){
           if(p.storage_bucket!=='listing-images-pending')continue;
           // Pas de quarantaine en cas d'échec : l'annonce est déjà validée et en ligne (le prochain passage réessaie).
-          const there=await admin.storage.from('listing-images').download(p.storage_path);
+          /* 09/12/2026 (quota egress) : avant, la photo entière était téléchargée juste pour savoir si elle existait déjà. */
+          const sp=String(p.storage_path),cut=sp.lastIndexOf('/');
+          const ls=await admin.storage.from('listing-images').list(cut>0?sp.slice(0,cut):'',{search:sp.slice(cut+1),limit:5});
+          const there={error:(ls.error||!(ls.data||[]).some((o:any)=>o.name===sp.slice(cut+1)))?'absent':null};
           if(there.error){const c=await admin.storage.from('listing-images-pending').copy(p.storage_path,p.storage_path,{destinationBucket:'listing-images'});if(c.error){console.error('publication photo',p.id,c.error);continue;}}
           const u=await admin.from('listing_photos').update({storage_bucket:'listing-images'}).eq('id',p.id).eq('storage_bucket','listing-images-pending');
           if(u.error)console.error('publication photo',p.id,u.error);

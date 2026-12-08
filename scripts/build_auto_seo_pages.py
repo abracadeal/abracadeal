@@ -20,6 +20,18 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+","-",s).strip("-")
 
 def fetch_listings():
+    # 09/12/2026 (quota egress) : catalogue déjà lu par build_share_pages dans la même exécution (champs inclus).
+    try:
+        sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+        from build_share_pages import cached_active_listings
+        keep=("id","title","price","city","vehicle_make","vehicle_model","vehicle_year","mileage","fuel","created_at","updated_at","description")
+        rows=[{k:r.get(k) for k in keep} for r in cached_active_listings() if r.get("category")=="vehicules"]
+        if rows: return rows
+    except Exception as exc:
+        print("cache catalogue indisponible :",exc)
+    return fetch_listings_direct()
+
+def fetch_listings_direct():
     now=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     fields="id,title,price,city,vehicle_make,vehicle_model,vehicle_year,mileage,fuel,created_at,updated_at,description"
     rows=[]; start=0

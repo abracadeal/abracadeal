@@ -247,8 +247,34 @@ def active_listings():
             "apikey": SUPABASE_KEY, "Range-Unit": "items", "Range": f"{start}-{start + page - 1}"}))
         rows += data
         if len(data) < page:
+            _save_cache(rows)
             return rows
         start += page
+
+
+# 09/12/2026 (quota Supabase « egress » dépassé) : le catalogue complet (avec descriptions) était relu 3 fois par passage
+# (annonces, pages auto, vitrines pros). Lu une seule fois ici, puis repris par build_auto_seo_pages et build_pro_pages.
+CACHE = os.environ.get("ABRACA_LISTINGS_CACHE") or "/tmp/abraca-active-listings.json"
+
+
+def _save_cache(rows):
+    try:
+        with open(CACHE, "w", encoding="utf-8") as f:
+            json.dump({"at": time.time(), "rows": rows}, f)
+    except OSError:
+        pass
+
+
+def cached_active_listings(max_age=3600):
+    """Catalogue lu par build_share_pages dans la même exécution (moins d'1 h), sinon nouvelle lecture."""
+    try:
+        with open(CACHE, encoding="utf-8") as f:
+            d = json.load(f)
+        if time.time() - float(d.get("at", 0)) < max_age and isinstance(d.get("rows"), list) and d["rows"]:
+            return d["rows"]
+    except (OSError, ValueError):
+        pass
+    return active_listings()
 
 
 def unavailable_listings():

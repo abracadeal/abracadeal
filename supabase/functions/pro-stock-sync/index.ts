@@ -1356,6 +1356,20 @@ async function sync(feed:any,rawRows:any[],modeOverride?:string){
  const must=(r:any)=>{if(r.error)throw r.error;return r.data;};
  try{
   (rawRows as any).startUrl=(rawRows as any).startUrl||feed.feed_url;const rows=await normalizeRows(rawRows,feed.sector||'vehicules',feed.owner_id);
+ /* 09/12/2026 (quota Supabase dépassé, API coupée jusqu'au 12/12) : avant, chaque annonce du flux était relue EN ENTIER
+     (select=*, description de 5 000 caractères) une par une, ~6 000 fois par jour, juste pour constater qu'elle n'avait pas changé.
+     Désormais : une seule lecture légère de toutes les annonces du flux par passage (id, statut, plafond photo, signature,
+     photos) ; la signature (contenu + photos) suffit à savoir si l'annonce a changé. Même chose pour l'e-mail du conseiller :
+     réécrit seulement s'il a changé. */
+  const exMap=new Map<string,any>();
+  for(let from=0;;from+=1000){
+   const page=must(await admin.from('listings').select('id,external_id,status,photo_limit,listing_moderation(stock_import_signature,stock_import_photo_ids),listing_photos(id)').eq('owner_id',feed.owner_id).eq('source',source).order('id').range(from,from+999));
+   for(const x of page||[])if(x.external_id!=null&&!exMap.has(String(x.external_id)))exMap.set(String(x.external_id),x);
+   if(!page||page.length<1000)break;
+  }
+  const agentEmail=new Map<string,string|null>();
+  {const ids=[...exMap.values()].map((x:any)=>x.id);
+   for(let i=0;i<ids.length;i+=100){const part=must(await admin.from('listing_contacts').select('listing_id,agent_email').in('listing_id',ids.slice(i,i+100)));for(const c of part||[])agentEmail.set(String(c.listing_id),c.agent_email??null);}}
   for(const r of rows){
    try{
     // Invalid rows still count as present: a malformed update must not archive the old listing.
@@ -1363,7 +1377,7 @@ async function sync(feed:any,rawRows:any[],modeOverride?:string){
     /* 18/11/2026 (Anthony) : annonce publiée par le pro sans photo (souvent ajoutée juste avant les photos) = importée avec la photo par défaut « Photos bientôt disponibles » ; remplacée automatiquement dès que le pro met ses photos (la signature change) */
     if(r.errors?.length===1&&r.errors[0]==='aucune photo'){r.photos=['https://abracadeal.fr/assets/photo-a-venir.jpg'];r.errors=[];waitingPhotos++;}
     if(r.errors?.length)throw Error(r.errors.join(', '));
-    const existing=must(await admin.from('listings').select('*,listing_moderation(stock_import_signature,stock_import_photo_ids),listing_photos(id)').eq('owner_id',feed.owner_id).eq('source',source).eq('external_id',r.ref).maybeSingle());
+    const existing=r.ref!=null?(exMap.get(String(r.ref))||null):null;
     // Reports and safety decisions must not be undone by a scheduled reimport.
     if(existing?.status==='hidden'||existing?.status==='rejected')continue;
     const meta=r.category==='immobilier'?immoMeta(r):vehicleMeta(r);
@@ -1402,12 +1416,11 @@ async function sync(feed:any,rawRows:any[],modeOverride?:string){
     const prior=Array.isArray(existing?.listing_moderation)?existing.listing_moderation[0]:existing?.listing_moderation;
     const photoIds=(existing?.listing_photos||[]).map((p:any)=>p.id).sort();
     if(existing && prior?.stock_import_signature===signature
-      && Object.entries(contentPayload).every(([k,v])=>JSON.stringify(existing[k]??null)===JSON.stringify(v??null))
       && JSON.stringify(photoIds)===JSON.stringify([...(prior.stock_import_photo_ids||[])].sort())){
      // Do not reset a successful check or rewrite photos on each scheduled poll.
      // Failed/incomplete checks are resumed independently by the moderation retry cron.
      // 07/11/2026 : e-mail du conseiller (jamais public, ne remet pas en modération) tenu à jour même si l'annonce ne change pas.
-     if(r.contactEmail)await admin.from('listing_contacts').update({agent_email:r.contactEmail}).eq('listing_id',existing.id);
+     if(r.contactEmail&&agentEmail.get(String(existing.id))!==r.contactEmail)await admin.from('listing_contacts').update({agent_email:r.contactEmail}).eq('listing_id',existing.id);
      unchanged++;continue;
     }
     // Both creations and updates enter the same pending -> moderate-listing -> active circuit.

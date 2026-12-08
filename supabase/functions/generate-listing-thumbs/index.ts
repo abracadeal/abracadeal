@@ -49,12 +49,12 @@ function orient(img: Image, o: number): Image {
 /* 11/11/2026 : Cloudflare R2 = stockage principal des photos publiques. Un original retiré de Supabase
    (copie R2 vérifiée) est relu depuis R2. */
 const R2_PUBLIC='https://pub-9747954003f04922a082752db15aeeed.r2.dev/';
+/* 09/12/2026 (quota Supabase « egress » dépassé) : on lit d'abord la copie R2 (transfert gratuit), Supabase seulement si absente. */
 async function downloadPhoto(admin:any,bucket:string,path:string):Promise<{data:any,error:any}>{
- const r=await admin.storage.from(bucket).download(path);
- if(!r.error&&r.data)return r;
- if(bucket!=='listing-images'&&bucket!=='listing-thumbs')return r;
- try{const res=await fetch(R2_PUBLIC+bucket+'/'+String(path).split('/').map(encodeURIComponent).join('/'));if(res.ok)return {data:await res.blob(),error:null};}catch(_){}
- return r;
+ if(bucket==='listing-images'||bucket==='listing-thumbs'){
+  try{const res=await fetch(R2_PUBLIC+bucket+'/'+String(path).split('/').map(encodeURIComponent).join('/'));if(res.ok)return {data:await res.blob(),error:null};}catch(_){}
+ }
+ return await admin.storage.from(bucket).download(path);
 }
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);

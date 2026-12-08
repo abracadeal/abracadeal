@@ -86,17 +86,9 @@ def load_data():
             d = json.load(f)
         return d["listings"], d.get("pros", {})
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    rows, start = [], 0
-    while True:
-        q = urllib.parse.urlencode({"select": "owner_id," + FIELDS, "status": "eq.active", "visibility_scope": "eq.public",
-                                    "seller_type": "eq.professionnel", "revision_of": "is.null",
-                                    "or": f"(expires_at.is.null,expires_at.gt.{now})", "order": "created_at.desc"})
-        data = json.loads(fetch(f"{SUPABASE_URL}/rest/v1/listings?{q}", {"apikey": SUPABASE_KEY, "Range-Unit": "items",
-                                                                          "Range": f"{start}-{start + 999}"}))
-        rows += data
-        if len(data) < 1000:
-            break
-        start += 1000
+    # 09/12/2026 (quota egress) : catalogue déjà lu par build_share_pages dans la même exécution.
+    from build_share_pages import cached_active_listings
+    rows = [r for r in cached_active_listings() if r.get("seller_type") == "professionnel"]
     owners = sorted({r["owner_id"] for r in rows if r.get("owner_id")})
     pros = {}
     for i in range(0, len(owners), 100):
