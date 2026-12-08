@@ -3522,3 +3522,8 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Déjà postés en plus : 2e1707b5, 103915bb, bb0cb7cf, 22153747, 758b3593, 56d145b6.
 - Groupes utilisés ce matin (ne pas reprendre ce soir) : 1401822503641538, 786578099291741, 494798629662202, 1823359754880403, 182043393749949, voituresconomiquesdoccasion.
 - Écartés : « IMMOBILIER NICE annonces 06 » (4 de nos posts encore en attente admin) et « VENTE VÉHICULES D'OCCASION (FRANCE) » (5,4 K, 1 post en attente) → inutile d'en empiler. 492261971153627 = groupe Pays de la Loire de 413 membres seulement. 822146643095091 (145 K) : posts avec numéros ivoiriens (+225), pas de localisation → probablement pas pour nous.
+
+## 08/12/2026 11h30 — Claude : contrôle quota Supabase (jour de la restriction annoncée)
+- Projet ACTIVE_HEALTHY ; 24 h de journaux : 36 146 requêtes, aucune erreur 402 (pas de restriction pour l'instant). Storage : ~24 Mo servis en 24 h.
+- Jauge « Egress » illisible d'ici (tableau de bord Supabase non connecté dans le Chrome d'Anthony ; tailles des réponses REST absentes des journaux). Dernier relevé : 3,49 Go / 5 le 23/11 à ~61 Mo/jour → ~4,6-4,7 Go prévus au 12/12, juste sous la limite.
+- 1er poste de requêtes : pro-stock-sync relit une par une les annonces du flux fd6eb79a (owner 90c40fb7) toutes les ~17 min (≈ 6 100 GET/jour, petites réponses ~3-5 Ko ≈ 20-30 Mo/jour). Piste d'économie : une seule lecture groupée par passage.
