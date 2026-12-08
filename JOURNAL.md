@@ -3550,3 +3550,9 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Ce qui marche encore : pages statiques (accueil + catalogue via feeds/catalog.json, pages /annonce/, /auto/, /annonces/, /garage/). Ce qui est coupé : connexion, messages, dépôt d'annonce, « Voir le numéro », vitrines dynamiques, envoi des mails de prospection, synchro des stocks, builds share-pages (s'arrêtent sans rien casser : garde-fou + erreur HTTP).
 - Corrigé tout de suite : la fiche dynamique /?annonce= restait vide → retombe sur la page statique de l'annonce (?static=1, photos + détails). Vérifié sur la Tesla Model Y. index-main.js?v=20261209-statique + 718 pages /annonce/ + gabarit build_share_pages.
 - Décision à prendre par Anthony : Pro 25 $/mois tout de suite, ou attendre le 12/12.
+- 01h — Corrections « egress » (Anthony : « corrige un max ») :
+  1. pro-stock-sync (v364, commit ee3e9cb) : avant, chaque annonce du flux relue EN ENTIER une par une (select=*, ~5 900 lectures/jour avec la description) juste pour voir qu'elle n'avait pas changé ; maintenant 1 lecture légère (id, statut, signature, photos) par flux et par passage ; l'e-mail du conseiller n'est réécrit que s'il change (avant ~3 500 écritures/jour).
+  2. generate-listing-thumbs (v11) : photo originale lue d'abord sur R2 (gratuit) au lieu de Supabase.
+  3. moderate-listing (v38) : ne télécharge plus une photo entière juste pour savoir si elle existe (simple liste).
+  4. Builds des pages (share-pages) : le catalogue complet était relu 3 fois par passage (annonces, pages auto, vitrines pros) → lu 1 fois (fichier /tmp partagé, cached_active_listings), repris par build_auto_seo_pages et build_pro_pages.
+  Les 3 fonctions sont redéployées (stub GitHub au commit ee3e9cb) ; effet réel visible à la reprise du 12/12. Logs Supabase : 1 seul jour conservé, impossible de remesurer les jours précédents.
