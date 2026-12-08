@@ -3374,10 +3374,13 @@ async function openSharedListingFromUrl(){
       }
       const {data,error}=await query.maybeSingle();
       if(!error && data){ad=data;detailAdsCache.set(id,data);}
-    }catch(err){console.error('Recherche directe de l’annonce impossible',err);}
+      if(error)window.__abracaSbDown=true;
+    }catch(err){window.__abracaSbDown=true;console.error('Recherche directe de l’annonce impossible',err);}
   }
 
   if(ad){setTimeout(()=>openAd(id),0);if(params.get('tel')==='1'&&publicId)setTimeout(()=>{try{window.viewListingPhone(id);}catch(_){}},900);return;}
+  /* 09/12/2026 : base de données injoignable (quota Supabase) ou annonce absente du catalogue chargé → page statique de l'annonce (photos, détails), sans boucle (?static=1). */
+  if(publicId&&/^[0-9a-fA-F-]{36}$/.test(publicId)){if(window.__abracaSbDown){try{sessionStorage.setItem('abraca_static',String(Date.now()))}catch(_){}}location.replace('/annonce/'+publicId+'/?static=1');return;}
   toast(adminPreviewId?'Annonce introuvable':'Cette annonce est introuvable ou n’est plus en ligne');
 }
 let activeShareListingId=null;

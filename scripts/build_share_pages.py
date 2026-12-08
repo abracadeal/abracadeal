@@ -720,12 +720,16 @@ FONTS = (''
 BOT_RE = ("bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|qwant|ecosia|seznam|petal|facebookexternalhit|"
           "facebot|whatsapp|twitter|linkedin|telegram|discord|skype|slack|pinterest|embedly|preview|lighthouse|"
           "pagespeed|headless|ahrefs|semrush|applebot|validator")
+# 09/12/2026 (quota Supabase dépassé, API coupée) : si la fiche dynamique ne peut pas charger l'annonce, elle renvoie ici avec
+# ?static=1 (et sessionStorage abraca_static 30 min) → la page statique reste affichée au lieu d'un écran vide.
 # Visiteurs réels : ouverts directement dans la vraie fiche du site (même affichage que le reste d'Abracadeal).
 # Même contenu que la page statique (rendu dynamique), pas de cloaking.
 HUMAN_TO_APP = ("<script>(function(){try{if(/" + BOT_RE + "/i.test(navigator.userAgent))return;"
+                "if(/[?&]static=1/.test(location.search))return;try{var d=+sessionStorage.getItem('abraca_static')||0;if(Date.now()-d<1800000)return;}catch(e){}"
                 "document.documentElement.style.visibility='hidden';try{sessionStorage.setItem('abraca_entry_ref',document.referrer||'')}catch(e){}"
                 "location.replace('/?annonce='+encodeURIComponent('{lid}'));}catch(e){}})();</script>")
 HUMAN_LINKS = ("<script>(function(){try{if(/" + BOT_RE + "/i.test(navigator.userAgent))return;"
+                "if(/[?&]static=1/.test(location.search))return;try{var d=+sessionStorage.getItem('abraca_static')||0;if(Date.now()-d<1800000)return;}catch(e){}"
                "document.addEventListener('DOMContentLoaded',function(){var a=document.querySelectorAll('a[href^=\"/annonce/\"]');"
                "for(var i=0;i<a.length;i++){var m=a[i].getAttribute('href').match(/^\\/annonce\\/([0-9a-f-]{36})\\/$/i);"
                "if(m)a[i].setAttribute('href','/?annonce='+m[1]);}});}catch(e){}})();</script>")
