@@ -3566,3 +3566,14 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
   - Visiteurs + admin : petites requêtes (comptes HEAD, catalogue « since »).
 - Estimation : ~20-40 Mo/jour ≈ 1 Go/cycle sur 5. Tableau de bord Supabase non accessible (Chrome pas connecté à supabase.com) : chiffres estimés, pas relevés.
 - Surveillance quotidienne du quota : proposée à Anthony, en attente de son accord.
+
+## 12/12/2026 soir — Claude : groupes Facebook (passage de 18h, 6 posts espacés de 3 min, aucun avertissement)
+- Pas d'entrée « matin » pour le 12/12 dans ce journal (tâches FB réactivées après la reprise Supabase) → aucun groupe exclu pour la journée.
+- Ancien moulin du 19e, parc et piscine, Orthez (64) → « Annonces 64 - Pyrénées-Atlantiques » (annoncesimmo64pyreneesatlantiquesavendrealouer) — en ligne
+- Tesla Model 3 Propulsion 2023 (Ewigo Venerque) → « ACHAT VENTE VOITURES TOULOUSE » (1660405754835887) — en ligne
+- Mercedes GLA 200 d Progressive Line 2024 (WeeCars Brest) → « Voiture d'occasion automatique en vente » (494798629662202) — en ligne
+- VW Polo GTI DSG 2023 (AMK Motors Lille) → « Vente de véhicules d'occasion en France » (1823359754880403) — en ligne
+- Renault Mégane RS Ultime 2023 (WeeCars Bordeaux Est) → « véhicules occasion sud de la France » (1124610752037533) — en ligne
+- VW California T6 Ocean DSG 2023 (WeeCars Angers) → « Voitures D'occasion à Vendre En France » (voituresconomiquesdoccasion) — en ligne
+- Déjà postés en plus : 3293a1e5, 3b6a8b7c, ed66a50b, dbe5cadf, dbbe1792, ab0a7639.
+- Aucune moto/scooter active non encore postée. Aperçu photo vérifié avant chaque publication (photo du bien / du véhicule, pas le logo).
