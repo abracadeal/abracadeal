@@ -14,7 +14,7 @@ Fichier : feeds/chatgpt-products.jsonl (JSONL, UTF-8), publié sur https://abrac
 import json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_share_pages import (SITE, BASE, PRO_PAGES, NON_PRODUCT_CATEGORIES, active_listings, parse_description,
+from build_share_pages import (SITE, BASE, PRO_PAGES, NON_PRODUCT_CATEGORIES, cached_active_listings, parse_description,
                                photo_urls, display_title, detect_brand, near_city, specs_of, CATEGORIES)
 
 OUT_DIR = os.path.join(BASE, "feeds")
@@ -97,7 +97,7 @@ def row(listing):
 
 
 def main():
-    rows = [r for r in (row(l) for l in active_listings()) if r]
+    rows = [r for r in (row(l) for l in cached_active_listings()) if r]  # 12/12/2026 : catalogue déjà lu par build_share_pages (1,4 Mo de quota Supabase économisés par build)
     os.makedirs(OUT_DIR, exist_ok=True)
     data = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in sorted(rows, key=lambda r: r["item_id"]))
     old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else None
