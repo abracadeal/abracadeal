@@ -143,6 +143,8 @@ function apercuTemplates(category: string, n: number, followup: boolean, network
   const vos = apercuNoun(category, n), plural = n !== 1, trust = trustLine(category, network);
   // 26/11/2026 (Anthony) : rassurer — « plus rien n'est gratuit » → pourquoi c'est donnant-donnant ; on ne demande que des informations publiques.
   const noTrap = "Vous vous dites sûrement qu'aujourd'hui, plus rien n'est gratuit. C'est vrai, et c'est pour ça que c'est donnant-donnant : nous lançons Abracadeal et avons besoin d'annonces de qualité, vous avez besoin de visibilité. Vos annonces sont diffusées gratuitement, sans carte bancaire, sans document : seulement votre SIRET (une information publique) et un e-mail ou un téléphone pour vous joindre.";
+  // 12/12/2026 (Anthony) : dire que les annonces sont aussi partagées sur nos réseaux sociaux (Page Facebook, Instagram, groupes Facebook — fait chaque jour).
+  const social = "En plus, nous mettons vos annonces en avant sur nos réseaux sociaux (page Facebook et Instagram Abracadeal, groupes Facebook d'annonces) : encore plus d'acheteurs les voient, toujours gratuitement.";
   const subject = `{{societe}} : ${vos} ${plural ? "sont déjà prêts" : "est déjà prêt"} sur Abracadeal`;
   if (followup) return { subject: "Re: " + subject, body:
 `Bonjour,
@@ -154,6 +156,8 @@ https://abracadeal.fr/pro-fondateur.html
 ${trust}
 
 « Je publie » et votre SIRET, c'est tout. Sans engagement : si ça marche, vous restez ; sinon, vous arrêtez en un clic.
+
+${social}
 
 ${noTrap}
 
@@ -172,6 +176,8 @@ Aperçu privé (rien n'est publié) :
 https://abracadeal.fr/pro-fondateur.html
 
 Si elle vous plaît : « Je publie » et votre SIRET. Vos annonces passent en ligne, puis se mettent à jour toutes seules depuis votre site.
+
+${social}
 
 Sans engagement : si ça vous amène des clients, vous restez ; sinon, vous arrêtez en un clic, sans rien payer.
 
