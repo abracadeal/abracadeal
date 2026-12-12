@@ -3556,3 +3556,13 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
   3. moderate-listing (v38) : ne télécharge plus une photo entière juste pour savoir si elle existe (simple liste).
   4. Builds des pages (share-pages) : le catalogue complet était relu 3 fois par passage (annonces, pages auto, vitrines pros) → lu 1 fois (fichier /tmp partagé, cached_active_listings), repris par build_auto_seo_pages et build_pro_pages.
   Les 3 fonctions sont redéployées (stub GitHub au commit ee3e9cb) ; effet réel visible à la reprise du 12/12. Logs Supabase : 1 seul jour conservé, impossible de remesurer les jours précédents.
+
+## 12/12/2026 — Claude : audit consommation Supabase (egress), après la reprise
+- API rouverte vers 03h30 (Paris) ; fonctions, prospection (Agency Car), builds OK ; tâches FB réactivées.
+- Mesure (logs 02h30→12h UTC + relevé réel dans les builds) :
+  - Builds (share-pages) : 3,1 Mo par build → 1,75 Mo après correction (build_chatgpt_feed relisait tout le catalogue : passe par cached_active_listings). Chaque script affiche désormais « [egress Supabase] … Mo transférés » dans les journaux Actions (abraca_gzip.py).
+  - Photos lues dans le stockage Supabase par les fonctions (modération, vignettes, r2-sync) : ~3 lectures × ~150 Ko par photo stockée ; normalement ~20 photos/jour (≈ 10 Mo/j). Pic aujourd'hui (rattrapage, 132 photos).
+  - pro-stock-sync : ~3 lectures groupées par flux/heure (≈ 200 Ko brut chacune, compressées par Deno).
+  - Visiteurs + admin : petites requêtes (comptes HEAD, catalogue « since »).
+- Estimation : ~20-40 Mo/jour ≈ 1 Go/cycle sur 5. Tableau de bord Supabase non accessible (Chrome pas connecté à supabase.com) : chiffres estimés, pas relevés.
+- Surveillance quotidienne du quota : proposée à Anthony, en attente de son accord.
