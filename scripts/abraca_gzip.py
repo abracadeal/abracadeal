@@ -45,7 +45,7 @@ def _urlopen(req, *args, **kwargs):
 def _report():
     if _STATS["req"]:
         print(f"[egress Supabase] {sys.argv[0]} : {_STATS['req']} requêtes, {_STATS['wire']/1e6:.2f} Mo transférés "
-              f"({_STATS['plain']/1e6:.2f} Mo décompressés, {_STATS['gzip']}/{_STATS['req']} compressées)")
+              f"({_STATS['plain']/1e6:.2f} Mo décompressés, {_STATS['gzip']}/{_STATS['req']} compressées)", file=sys.stderr)
 
 
 if urllib.request.urlopen is _orig_urlopen:
