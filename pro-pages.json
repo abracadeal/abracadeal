@@ -11,7 +11,7 @@
   "path": "garage/signature-motors-group-weecars-les-ponts-de-ce",
   "name": "WeeCars Angers",
   "city": "Les Ponts-de-Cé",
-  "count": 117,
+  "count": 118,
   "active": true,
   "short": "weecars-angers"
  },
@@ -27,7 +27,7 @@
   "path": "garage/weecars-poitiers",
   "name": "WeeCars Poitiers",
   "city": "La Crèche",
-  "count": 84,
+  "count": 83,
   "active": true,
   "short": "weecars-poitiers"
  },
@@ -66,7 +66,7 @@
   "path": "garage/auto-negoce-bordeaux-33-artigues-pres-bordeaux",
   "name": "WeeCars Bordeaux Est",
   "city": "Artigues-Près-Bordeaux",
-  "count": 90,
+  "count": 89,
   "active": true,
   "short": "weecars-bordeaux-est"
  },
@@ -82,7 +82,7 @@
   "path": "garage/weecars-brest-brest",
   "name": "WeeCars Brest",
   "city": "Brest",
-  "count": 127,
+  "count": 128,
   "active": true,
   "short": "weecars-brest"
  },
