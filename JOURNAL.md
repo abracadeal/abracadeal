@@ -3577,3 +3577,14 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - VW California T6 Ocean DSG 2023 (WeeCars Angers) → « Voitures D'occasion à Vendre En France » (voituresconomiquesdoccasion) — en ligne
 - Déjà postés en plus : 3293a1e5, 3b6a8b7c, ed66a50b, dbe5cadf, dbbe1792, ab0a7639.
 - Aucune moto/scooter active non encore postée. Aperçu photo vérifié avant chaque publication (photo du bien / du véhicule, pas le logo).
+
+## 13/12/2026 matin — Claude : groupes Facebook (passage de 10h30, 6 posts espacés de 3 min, aucun avertissement)
+- Cupra Formentor VZ 245 DSG7 2023 (Ewigo Venerque) → « ACHAT VENTE VOITURES TOULOUSE » (1660405754835887) — en ligne
+- Renault Mégane R.S. Trophy EDC 2023 (WeeCars Bordeaux Est) → « véhicules occasion sud de la France » (1124610752037533) — en ligne
+- BMW M2 Coupé 460 ch 2023 (WeeCars Brest) → « Vente de véhicules d'occasion en France » (1823359754880403) — en ligne
+- Volvo XC40 MHEV Lounge Edition DCT 2025 (La Crèche, 79) → « Voiture d'occasion automatique en vente » (494798629662202) — en ligne
+- Renault 5 E-Tech 120 ch Techno 2025 (AMK Motors Lille) → « Voitures D'occasion à Vendre En France » (voituresconomiquesdoccasion) — en ligne
+- Appartement 3 pièces 54 m² Antibes (06) → « Immobilier Var & Côte d'Azur » (24152249507697622, 14,6 K) — en ligne directement (1er test : texte+lien OK, groupe à réutiliser pour le 06/83)
+- Déjà postés en plus : 02a27193, 7d389708, eb84fa44, d3e03659, c81782fc, 75a7bc6f.
+- Groupes utilisés ce matin (ne pas reprendre ce soir) : 1660405754835887, 1124610752037533, 1823359754880403, 494798629662202, voituresconomiquesdoccasion, 24152249507697622.
+- Aucune moto/scooter active non encore postée. Aperçu photo vérifié avant chaque publication (photo du véhicule / de l'appartement, pas le logo).
