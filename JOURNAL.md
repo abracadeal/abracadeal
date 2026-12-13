@@ -3588,3 +3588,15 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Déjà postés en plus : 02a27193, 7d389708, eb84fa44, d3e03659, c81782fc, 75a7bc6f.
 - Groupes utilisés ce matin (ne pas reprendre ce soir) : 1660405754835887, 1124610752037533, 1823359754880403, 494798629662202, voituresconomiquesdoccasion, 24152249507697622.
 - Aucune moto/scooter active non encore postée. Aperçu photo vérifié avant chaque publication (photo du véhicule / de l'appartement, pas le logo).
+
+## 13/12/2026 soir — Claude : groupes Facebook (passage de 18h, 6 posts espacés de 3 min, aucun avertissement)
+- Appartement 3 pièces 51,5 m² rez-de-jardin, Mouans-Sartoux (06) → « IMMOBILIER CANNES, NICE & alentours » (immobilier.cannes.nice.et.alentours) — envoyé, en attente d'approbation admin
+- VW Golf 8 1.5 eTSI R-Line DSG7 2023 (Ewigo Venerque) → « Ventes de voitures d'occasions dans le SUD » (1143252783229092) — envoyé, en attente d'approbation admin
+- Tesla Model Y 60 kWh 2023 (WeeCars Brest) → « Voitures d'occasion automatiques à vendre » (822146643095091, 146,8 K) — en ligne
+- Alfa Romeo Tonale PHEV 280 Q4 2025 (WeeCars Angers / Les Ponts-de-Cé) → « ACHAT - VENTE - VOITURE - OCCASION - TOUTE LA FRANCE » (182043393749949, 39,7 K) — en ligne
+- Hyundai Tucson 1.6 T-GDi Hybrid 215 2025 (WeeCars Brest) → « Voitures d'occasion Bonne Affaire France Bretagne Breizh » (125386294832232) — en ligne
+- Cupra Born 230 ch 77 kWh 2023 (AMK Motors Lille) → « voiture d'occasions à petit prix » (1302911910204545) — en ligne
+- Ids postés : cc234a4f, 73aebb8c, 3c55486e, f55855bf, 74ac73c8, 1e271ae5.
+- Groupes testés (rejoints le 07/12) : formulaire « Vendre un article » seulement → 1503005816629470 (49/85/79), voituredoccasion49, 1148997451902456 (Tout à vendre en Bretagne), 1735102423439984 (59/62). Texte+lien possible mais groupe basé à Abidjan (hors cible) → 474653990884718 « vente de voitures d'occasions de toutes marques ».
+- Écartés ce soir : 314944224976573 (1 de nos posts déjà en attente d'approbation admin) et 482303541146609 « VEND VOITURE PAS CHÈRE FRANCE » (règle du groupe : entre particuliers → pas d'annonces de garages).
+- Aucune moto/scooter active non encore postée. Aperçu photo vérifié avant chaque publication (photo du véhicule / de l'appartement, pas le logo).
