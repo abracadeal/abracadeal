@@ -3600,3 +3600,9 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Groupes testés (rejoints le 07/12) : formulaire « Vendre un article » seulement → 1503005816629470 (49/85/79), voituredoccasion49, 1148997451902456 (Tout à vendre en Bretagne), 1735102423439984 (59/62). Texte+lien possible mais groupe basé à Abidjan (hors cible) → 474653990884718 « vente de voitures d'occasions de toutes marques ».
 - Écartés ce soir : 314944224976573 (1 de nos posts déjà en attente d'approbation admin) et 482303541146609 « VEND VOITURE PAS CHÈRE FRANCE » (règle du groupe : entre particuliers → pas d'annonces de garages).
 - Aucune moto/scooter active non encore postée. Aperçu photo vérifié avant chaque publication (photo du véhicule / de l'appartement, pas le logo).
+
+## 14/12/2026 matin — Claude : groupes Facebook (passage du matin lancé en retard, à 19h52 heure de Paris ; arrêté après 1 post)
+- Mercedes Classe V 250 d Extra-Long Avantgarde 2024 (Cannes, 06) → « véhicules occasion sud de la France » (1124610752037533) — en ligne (aperçu photo vérifié). Id : 66b2f45b.
+- 2e post préparé (BMW X2 xDrive20d 2024, Ewigo Venerque, a6cdd4fa → « ACHAT VENTE VOITURES TOULOUSE ») mais NON publié : l'aperçu montrait le logo Abracadeal, et Abraca Deal venait de poster dans ce groupe 2 min plus tôt (Mercedes Classe A 200, ae57751c) → le passage du soir tournait en même temps sur le même Chrome.
+- Arrêt volontaire pour ne pas publier ~12 posts en 20 min avec le même profil ni réutiliser les groupes du soir. Aucun avertissement Facebook.
+- Restent disponibles pour un prochain passage (pas encore postés) : a6cdd4fa BMW X2 (Venerque), 07fe19ed VW Tayron 2025 (Les Ponts-de-Cé), fb486c8d Kia Sportage HEV 2025 (Brest), 04639633 BMW Série 1 116i 2025 (Brest), 9d77d603 T3 rénové Cap-d'Ail (06).
