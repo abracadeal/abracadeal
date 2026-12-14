@@ -3606,3 +3606,14 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - 2e post préparé (BMW X2 xDrive20d 2024, Ewigo Venerque, a6cdd4fa → « ACHAT VENTE VOITURES TOULOUSE ») mais NON publié : l'aperçu montrait le logo Abracadeal, et Abraca Deal venait de poster dans ce groupe 2 min plus tôt (Mercedes Classe A 200, ae57751c) → le passage du soir tournait en même temps sur le même Chrome.
 - Arrêt volontaire pour ne pas publier ~12 posts en 20 min avec le même profil ni réutiliser les groupes du soir. Aucun avertissement Facebook.
 - Restent disponibles pour un prochain passage (pas encore postés) : a6cdd4fa BMW X2 (Venerque), 07fe19ed VW Tayron 2025 (Les Ponts-de-Cé), fb486c8d Kia Sportage HEV 2025 (Brest), 04639633 BMW Série 1 116i 2025 (Brest), 9d77d603 T3 rénové Cap-d'Ail (06).
+
+## 14/12/2026 soir — Claude : groupes Facebook (passage de 18h lancé à 19h50, 5 posts espacés de 3 min + 1 du passage du matin = 6 pour la journée, aucun avertissement)
+- Le passage du matin, lancé en retard, a publié la Mercedes Classe V (66b2f45b) dans « véhicules occasion sud de la France » (1124610752037533) à 19h54 puis s'est arrêté ; vu dans l'historique d'activité du profil → ce groupe et cette annonce écartés ce soir, et 5 posts seulement pour rester à 6 dans la journée.
+- Mercedes Classe A 200 MHEV AMG Line 2023 (Ewigo Venerque) → « ACHAT VENTE VOITURES TOULOUSE » (1660405754835887) — en ligne
+- Renault Austral Mild Hybrid 160 Esprit Alpine 2024 (WeeCars Angers / Les Ponts-de-Cé) → « Vente de véhicules d'occasion en France » (1823359754880403) — en ligne
+- Kia Sportage HEV 160 Active 2025 (WeeCars Brest) → « Voiture d'occasion automatique en vente » (494798629662202) — en ligne
+- Alfa Romeo Giulia 2.2 JTDM 160 Sprint BVA 2023 (WeeCars Bordeaux Est) → « Voitures D'occasion à Vendre En France » (voituresconomiquesdoccasion) — en ligne
+- Appartement 3 pièces 90 m² rénové, Cap-d'Ail (06) → « Immobilier Var & Côte d'Azur » (24152249507697622) — en ligne
+- Ids postés : ae57751c, ce9f3418, fb486c8d, 33eac06a, 9d77d603 (+ 66b2f45b par le passage du matin).
+- Écartés : BMW X2 (a6cdd4fa) et VW Tayron (07fe19ed) → page /annonce/<id>/ pas encore générée (404, aperçu = logo Abracadeal) ; à reprendre quand la page existe.
+- Aucune moto/scooter active non encore postée. Aperçu photo vérifié avant chaque publication.
