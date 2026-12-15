@@ -3636,3 +3636,15 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Groupes utilisés ce matin (ne pas reprendre ce soir) : 1823359754880403, 1660405754835887, 494798629662202, 1124610752037533, voituresconomiquesdoccasion, annoncesimmo64pyreneesatlantiquesavendrealouer.
 - Moto : il en reste une active jamais postée, Keeway RKF125 (Brest, edf1ec59), repérée après les 6 posts → à faire ce soir dans « Vente des motos d'occasion » (5419628704764156) ou « Moto Avendre » (1401822503641538). Pour trouver les motos : balise [ABRACA_SUB:motos] dans description.
 - Aucun nouveau groupe testé ce matin. Aperçu photo vérifié avant chaque publication.
+
+## 15/12/2026 soir — Claude : groupes Facebook (passage de 18h, 6 posts espacés de 3 min, aucun avertissement)
+- Moto Keeway RKF 125 2021 (WeeCars Brest) → « Moto Avendre » (1401822503641538) — en ligne
+- BMW Série 1 116i M Sport Design BVA 2025 (WeeCars Brest) → « Voitures d'occasion Bonne Affaire France Bretagne Breizh » (125386294832232) — en ligne
+- Peugeot e-2008 GT Pack 136 ch 2022 (WeeCars Artigues-près-Bordeaux) → « Voitures d'occasion automatiques à vendre » (822146643095091, 147 K) — en ligne
+- BMW X2 xDrive20d M Sport Pro 2024 (Ewigo Venerque) → « ACHAT - VENTE - VOITURE - OCCASION - TOUTE LA FRANCE » (182043393749949) — en ligne (page désormais générée, aperçu photo OK)
+- Peugeot 208 1.2i Active 2017 (Les Ponts-de-Cé) → « voiture d'occasions à petit prix » (1302911910204545, 1,5 K) — en ligne
+- Appartement duplex 3/4 pièces 67 m², Valbonne (06) → « Immobilier Var & Côte d'Azur » (24152249507697622, 14,7 K) — en ligne
+- Ids postés : edf1ec59, 04639633, 1aef31e0, a6cdd4fa, acc9b15e, 5534ba36.
+- « Vente des motos d'occasion » (5419628704764156) : 1 de nos posts y est en attente d'approbation admin → « Moto Avendre » utilisé à la place.
+- Keeway : sa description (2 900 km, 2 990 €) ne correspond pas aux champs de l'annonce (2 700 km, 2 690 €, repris dans le post) → à vérifier avec WeeCars Brest.
+- Plus aucune moto/scooter active non encore postée. Aucun nouveau groupe testé. Aperçu photo vérifié avant chaque publication.
