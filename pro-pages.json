@@ -74,7 +74,7 @@
   "path": "immo/cabinet-merengone-et-associes-gubernatis-immobilier-nice",
   "name": "Cabinet Merengone et Associés (Gubernatis Immobilier)",
   "city": "Nice",
-  "count": 87,
+  "count": 83,
   "active": true,
   "short": "gubernatis-immobilier"
  },
@@ -90,7 +90,7 @@
   "path": "garage/ewigo-venerque",
   "name": "Ewigo Venerque",
   "city": "Venerque",
-  "count": 63,
+  "count": 64,
   "active": true,
   "short": "ewigo-venerque"
  }
