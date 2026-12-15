@@ -11,7 +11,7 @@
   "path": "garage/signature-motors-group-weecars-les-ponts-de-ce",
   "name": "WeeCars Angers",
   "city": "Les Ponts-de-Cé",
-  "count": 118,
+  "count": 117,
   "active": true,
   "short": "weecars-angers"
  },
@@ -43,7 +43,7 @@
   "path": "immo/sophie-folley-immobilier-salies-de-bearn",
   "name": "Sophie Folley Immobilier",
   "city": "Salies-de-Béarn",
-  "count": 77,
+  "count": 78,
   "active": true,
   "short": "sophie-folley-immobilier"
  },
@@ -90,7 +90,7 @@
   "path": "garage/ewigo-venerque",
   "name": "Ewigo Venerque",
   "city": "Venerque",
-  "count": 63,
+  "count": 64,
   "active": true,
   "short": "ewigo-venerque"
  }
