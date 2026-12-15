@@ -27,7 +27,7 @@
   "path": "garage/weecars-poitiers",
   "name": "WeeCars Poitiers",
   "city": "La Crèche",
-  "count": 83,
+  "count": 84,
   "active": true,
   "short": "weecars-poitiers"
  },
@@ -82,7 +82,7 @@
   "path": "garage/weecars-brest-brest",
   "name": "WeeCars Brest",
   "city": "Brest",
-  "count": 129,
+  "count": 130,
   "active": true,
   "short": "weecars-brest"
  },
