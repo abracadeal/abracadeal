@@ -43,7 +43,7 @@
   "path": "immo/sophie-folley-immobilier-salies-de-bearn",
   "name": "Sophie Folley Immobilier",
   "city": "Salies-de-Béarn",
-  "count": 78,
+  "count": 79,
   "active": true,
   "short": "sophie-folley-immobilier"
  },
@@ -90,7 +90,7 @@
   "path": "garage/ewigo-venerque",
   "name": "Ewigo Venerque",
   "city": "Venerque",
-  "count": 64,
+  "count": 63,
   "active": true,
   "short": "ewigo-venerque"
  }
