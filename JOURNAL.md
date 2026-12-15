@@ -3624,3 +3624,15 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
   - sync_all : l'état de lecture des sites n'est plus téléchargé en entier (~200 Ko par site, toutes les 30 min) : seul « completed » est lu.
   - fin de tour : started/scope lus seuls, « applied » posé en base (RPC crawl_state_mark_applied).
 - Reste lu en entier : l'état de lecture par le robot lui-même (nécessaire pour reprendre) et la lecture groupée des stocks.
+
+## 15/12/2026 matin — Claude : groupes Facebook (passage de 10h30, 6 posts espacés de 3 min, aucun avertissement)
+- BMW M235i xDrive Coupé 2015 (WeeCars Brest) → « Vente de véhicules d'occasion en France » (1823359754880403) — en ligne
+- Mercedes Classe B 180 Business Edition 2018 (Ewigo Venerque) → « ACHAT VENTE VOITURES TOULOUSE » (1660405754835887) — en ligne
+- VW Tayron 1.5 eTSI Life DSG 2025 (Les Ponts-de-Cé) → « Voiture d'occasion automatique en vente » (494798629662202) — en ligne (page désormais générée, aperçu photo OK)
+- Mini One First 2018 (Artigues-près-Bordeaux) → « véhicules occasion sud de la France » (1124610752037533) — en ligne
+- Audi A1 Sportback 35 TFSI S tronic 2019 (La Crèche, 79) → « Voitures D'occasion à Vendre En France » (voituresconomiquesdoccasion) — en ligne
+- Maison 6 pièces 149 m² Sauveterre-de-Béarn (64) → « Annonces 64 - Pyrénées-Atlantiques » (annoncesimmo64pyreneesatlantiquesavendrealouer) — en ligne
+- Ids postés : 8321253c, 549f8d98, 07fe19ed, 4527b042, fb568178, a85b7522.
+- Groupes utilisés ce matin (ne pas reprendre ce soir) : 1823359754880403, 1660405754835887, 494798629662202, 1124610752037533, voituresconomiquesdoccasion, annoncesimmo64pyreneesatlantiquesavendrealouer.
+- Moto : il en reste une active jamais postée, Keeway RKF125 (Brest, edf1ec59), repérée après les 6 posts → à faire ce soir dans « Vente des motos d'occasion » (5419628704764156) ou « Moto Avendre » (1401822503641538). Pour trouver les motos : balise [ABRACA_SUB:motos] dans description.
+- Aucun nouveau groupe testé ce matin. Aperçu photo vérifié avant chaque publication.
