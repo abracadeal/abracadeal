@@ -3617,3 +3617,10 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Ids postés : ae57751c, ce9f3418, fb486c8d, 33eac06a, 9d77d603 (+ 66b2f45b par le passage du matin).
 - Écartés : BMW X2 (a6cdd4fa) et VW Tayron (07fe19ed) → page /annonce/<id>/ pas encore générée (404, aperçu = logo Abracadeal) ; à reprendre quand la page existe.
 - Aucune moto/scooter active non encore postée. Aperçu photo vérifié avant chaque publication.
+
+## 15/12/2026 — Claude : réduction de l'egress Supabase (jauge : 0,37 Go / 5 au 15/12, ~75 Mo/j hors rattrapage du 12)
+- pro-stock-sync v365 (commit 649ceb9) :
+  - prospect_preview_fill : prochain prospect choisi en base (RPC prospect_preview_next). Avant : ~190 Ko lus toutes les 10 min ET bug — la liste des aperçus existants était tronquée à 1000 lignes (limite PostgREST, 2422 aperçus) → le même prospect (GARAGE VR AUTO) recrawlé ~36 fois/jour.
+  - sync_all : l'état de lecture des sites n'est plus téléchargé en entier (~200 Ko par site, toutes les 30 min) : seul « completed » est lu.
+  - fin de tour : started/scope lus seuls, « applied » posé en base (RPC crawl_state_mark_applied).
+- Reste lu en entier : l'état de lecture par le robot lui-même (nécessaire pour reprendre) et la lecture groupée des stocks.
