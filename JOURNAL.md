@@ -3660,3 +3660,12 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Groupes utilisés ce matin (ne pas reprendre ce soir) : 1660405754835887, 1124610752037533, 494798629662202, 1823359754880403, voituresconomiquesdoccasion, annoncesimmo64pyreneesatlantiquesavendrealouer.
 - Idées pour ce soir (pages générées) : Audi Q5 2018 (Brest, 8c7ff119), Peugeot 308 SW 2021 BVA (Brest, 81deb8ed).
 - Aucune moto/scooter active non encore postée. Aucun nouveau groupe testé. Aperçu photo vérifié avant chaque publication.
+
+## 16/12/2026 soir — Claude : groupes Facebook (passage de 18h ARRÊTÉ : limite anti-spam Facebook, 0 post publié)
+- 1er essai à 17h58 : Peugeot 308 SW 2021 BVA (WeeCars Brest, 81deb8ed) → « Voitures d'occasion Bonne Affaire France Bretagne Breizh » (125386294832232). Au clic sur Publier, message de Facebook : « Nous limitons le nombre de fois que vous pouvez publier, commenter ou faire autre chose dans un laps de temps donné afin de protéger la communauté contre le spam. Vous pouvez réessayer plus tard. »
+- Arrêt immédiat : rien retenté, aucun autre groupe essayé, brouillon abandonné, bouton « Donner votre avis » non utilisé. Durée de la limite non indiquée par Facebook.
+- Ids postés ce soir : aucun. Restent à 6 posts pour la journée (ceux du matin).
+- Avant le prochain passage : voir avec Anthony s'il faut faire une pause et réduire le rythme (12 posts/jour prévus). Si le message réapparaît, s'arrêter de nouveau.
+- Sélection prête, pages générées, pas encore postées : 308 SW (81deb8ed), Audi Q5 2018 Brest (8c7ff119), Fiat Grande Panda électrique 2025 Lille (12ae496f), Citroën C3 2024 Lille (75fdbbd0), Audi A8 60 TFSIe 2021 Venerque (801424a5), appartement 3 pièces Cagnes-sur-Mer 06 (5722092a).
+- « Ventes de voitures d'occasions dans le SUD » (1143252783229092) : plus aucun post en attente, 3 publiés → réutilisable. « Le bon coin automobile du sud 13/84/83 » (1669742440697260, 3,3 K) : « Exprimez-vous » présent, annonces de pros acceptées, pas encore testé en publication.
+- À corriger : annonce d891c433 (AMK Motors Lille), marque écrite « YOYOTA » au lieu de Toyota (Yaris GR) → visible dans le titre et l'aperçu.
