@@ -99,6 +99,8 @@
         try{
           let isPro=false;try{isPro=currentProfile?.account_type==='professionnel';}catch(_){}
           const aside=document.querySelector('#detailModal .detail-report')?.parentElement||document.querySelector('#detailModal aside');
+          // 16/12/2026 (Anthony : « l'écriture en blanc on voit rien ») : couleurs explicites, le texte héritait du blanc du thème sombre sur fond clair.
+          if(!document.getElementById('abraca-sell-hint-css')){const st=document.createElement('style');st.id='abraca-sell-hint-css';st.textContent='#detailModal .abraca-sell-hint{background:#f3eefb;color:#3b2a4f;border-radius:16px;padding:14px 18px;margin-top:14px;line-height:1.5;font-size:15px}#detailModal .abraca-sell-hint a{color:#2a0f3a;font-weight:800;text-decoration:underline}';document.head.appendChild(st);}
           if(aside&&!isPro&&!aside.querySelector('.abraca-sell-hint')){
             aside.insertAdjacentHTML('beforeend','<div class="abraca-sell-hint">Vous aussi, vous avez quelque chose à vendre ? <a href="#publishModal" onclick="event.preventDefault();try{closeModal(\'detailModal\')}catch(_){};setTimeout(()=>document.querySelector(\'.publish-trigger\')?.click(),150)">Déposez votre annonce gratuitement</a>, sans commission.</div>');
           }
