@@ -3648,3 +3648,15 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - « Vente des motos d'occasion » (5419628704764156) : 1 de nos posts y est en attente d'approbation admin → « Moto Avendre » utilisé à la place.
 - Keeway : sa description (2 900 km, 2 990 €) ne correspond pas aux champs de l'annonce (2 700 km, 2 690 €, repris dans le post) → à vérifier avec WeeCars Brest.
 - Plus aucune moto/scooter active non encore postée. Aucun nouveau groupe testé. Aperçu photo vérifié avant chaque publication.
+
+## 16/12/2026 matin — Claude : groupes Facebook (passage de 10h30, 6 posts espacés de 3 min, aucun avertissement)
+- BMW X4 30d xDrive xLine 2021 (Ewigo Venerque) → « ACHAT VENTE VOITURES TOULOUSE » (1660405754835887) — en ligne
+- Mercedes CLA Shooting Brake 220 4MATIC WhiteArt 2018 (Artigues-près-Bordeaux) → « véhicules occasion sud de la France » (1124610752037533) — en ligne
+- Mercedes CLA 250+ EQ Shooting Brake 2026 (La Crèche, 79) → « Voiture d'occasion automatique en vente » (494798629662202) — en ligne
+- Renault Clio V E-Tech 145 Esprit Alpine 2025 (AMK Motors Lille) → « Vente de véhicules d'occasion en France » (1823359754880403) — en ligne
+- Mini John Cooper Works 231 ch 2020 (La Crèche, 79) → « Voitures D'occasion à Vendre En France » (voituresconomiquesdoccasion) — en ligne
+- Maison avec piscine 98 m², Salies-de-Béarn (64) → « Annonces 64 - Pyrénées-Atlantiques » (annoncesimmo64pyreneesatlantiquesavendrealouer) — en ligne
+- Ids postés : f6b19593, f215c2c1, 4ca99f59, cfb2912a, 70a07422, 3b46f481.
+- Groupes utilisés ce matin (ne pas reprendre ce soir) : 1660405754835887, 1124610752037533, 494798629662202, 1823359754880403, voituresconomiquesdoccasion, annoncesimmo64pyreneesatlantiquesavendrealouer.
+- Idées pour ce soir (pages générées) : Audi Q5 2018 (Brest, 8c7ff119), Peugeot 308 SW 2021 BVA (Brest, 81deb8ed).
+- Aucune moto/scooter active non encore postée. Aucun nouveau groupe testé. Aperçu photo vérifié avant chaque publication.
