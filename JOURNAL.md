@@ -3689,3 +3689,10 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Prêts pour la reprise (La Crèche, actifs, pages générées, pas encore postés) : VW ID.4 GTX (995673d3), Golf 8 1.5 TSI 116 Life Plus 07/2024 (0f68ec4b, boîte manuelle), Suzuki S-Cross 1.0 Boosterjet 2018 (97259f6a, boîte manuelle).
 - Déjà postés le 16/12 au matin, donc à retirer de la liste prioritaire : Mercedes CLA 250+ EQ (4ca99f59) et Mini JCW (70a07422). BMW 435d cabriolet : une annonce de ce modèle à La Crèche a déjà été postée le 06/12, vérifier l'id avant.
 - À signaler à WeeCars Poitiers : la description de l'ID.4 GTX (électrique) annonce « courroie de distribution sera faite pour la vente » → erreur probable.
+
+## 17/12/2026 soir — Claude : nouveaux groupes Facebook repérés (Anthony : « Faut ajouter d'autres groupes »), PAS ENCORE REJOINTS
+- Ne pas rejoindre tant que la limite anti-spam est active (rejoindre compte aussi comme une action). À la reprise : 2 à 3 groupes rejoints par jour maximum, jamais le même jour qu'un passage bloqué.
+- Ouest / proches de La Crèche (79) en priorité : Vente Voiture Occasion 85 (337660293659407, 5,6 K), voiture d'occasion 85/44 (220613421758894, 6 K), Vente de Voitures d'Occasion dans le 44 (15 K, id à relever sur la carte du groupe), Voiture Auto Moto (72) Sarthe (1600581013359036, 7,6 K).
+- Nationaux gros volume : voitures d'occasion pas cher (2738665896422649, 176 K), VOITURES A VENDRE (3349880028430491, 158 K), Vend ou donne voiture moto camping car… (480329651593966, 54 K), Achat et vente de voitures et utilitaires uniquement en France (665983952753203, 8,9 K — utile pour Jumpy/Expert/Talento), Voiture d'occasion automatique à pas cher (598811715171609, 8,4 K).
+- Autres régions : Vente voiture 63 (291696618800319), vente voiture occasion Auvergne (551619018349509), Voitures Occasions Dans 51 (1570260329925362), vente de voiture dans le 71 (405181465191201), Haute-Savoie 74 (264002899842755), Val d'Oise 95 (1998024390436350), Yvelines 78 (1794783453874713).
+- Écartés : Belgique, export, rachat/épaves, accidentées 59/62.
