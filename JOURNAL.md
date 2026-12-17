@@ -3669,3 +3669,10 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Sélection prête, pages générées, pas encore postées : 308 SW (81deb8ed), Audi Q5 2018 Brest (8c7ff119), Fiat Grande Panda électrique 2025 Lille (12ae496f), Citroën C3 2024 Lille (75fdbbd0), Audi A8 60 TFSIe 2021 Venerque (801424a5), appartement 3 pièces Cagnes-sur-Mer 06 (5722092a).
 - « Ventes de voitures d'occasions dans le SUD » (1143252783229092) : plus aucun post en attente, 3 publiés → réutilisable. « Le bon coin automobile du sud 13/84/83 » (1669742440697260, 3,3 K) : « Exprimez-vous » présent, annonces de pros acceptées, pas encore testé en publication.
 - À corriger : annonce d891c433 (AMK Motors Lille), marque écrite « YOYOTA » au lieu de Toyota (Yaris GR) → visible dans le titre et l'aperçu.
+
+## 17/12/2026 matin — Claude : groupes Facebook (passage de 10h30 EN PAUSE : 0 post publié, choix de prudence)
+- Raison : limite anti-spam Facebook affichée la veille à 17h58 (durée non indiquée) et aucune réponse d'Anthony trouvée (journal, commits) sur la pause / le rythme. Aucune tentative de publication ce matin : on ne sait donc pas si la limite est levée.
+- Vérifié en lecture seule sur le profil « Abraca Deal » : connecté, Espace Assistance > Vos alertes = « Aucune infraction », pas de notification de restriction.
+- Ids postés : aucun. Groupes utilisés : aucun.
+- Décision attendue d'Anthony : reprise et rythme. Proposition : reprendre à 2-3 posts par passage, plus espacés, au lieu de 6.
+- Sélection du 16/12 au soir toujours active en base et non postée : 81deb8ed, 8c7ff119, 12ae496f, 75fdbbd0, 801424a5, 5722092a.
