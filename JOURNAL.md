@@ -3696,3 +3696,8 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Nationaux gros volume : voitures d'occasion pas cher (2738665896422649, 176 K), VOITURES A VENDRE (3349880028430491, 158 K), Vend ou donne voiture moto camping car… (480329651593966, 54 K), Achat et vente de voitures et utilitaires uniquement en France (665983952753203, 8,9 K — utile pour Jumpy/Expert/Talento), Voiture d'occasion automatique à pas cher (598811715171609, 8,4 K).
 - Autres régions : Vente voiture 63 (291696618800319), vente voiture occasion Auvergne (551619018349509), Voitures Occasions Dans 51 (1570260329925362), vente de voiture dans le 71 (405181465191201), Haute-Savoie 74 (264002899842755), Val d'Oise 95 (1998024390436350), Yvelines 78 (1794783453874713).
 - Écartés : Belgique, export, rachat/épaves, accidentées 59/62.
+
+## 17/12/2026 20h52 — Anthony : « Elle est bloquée dans le groupe, pas dans Facebook »
+- Consigne pour le passage du 18/12 matin : UN SEUL essai, dans un groupe texte+lien déjà validé et NON utilisé les 16-17/12 (ex. Vente de véhicules d'occasion en France 1823359754880403, ou VENTE VÉHICULES D'OCCASION (FRANCE) 526885126157158), avec le Golf 8 La Crèche (0f68ec4b).
+  - Si ça passe : continuer jusqu'à 3 posts maximum ce passage-là (≥ 6 min d'écart), en évitant les 2 groupes où le message est apparu (125386294832232 et 494798629662202).
+  - Si le même message réapparaît : arrêt immédiat, rien d'autre, et le noter (la limite est alors sur le profil, pas sur le groupe).
