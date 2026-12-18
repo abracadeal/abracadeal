@@ -11,7 +11,7 @@
   "path": "garage/signature-motors-group-weecars-les-ponts-de-ce",
   "name": "WeeCars Angers",
   "city": "Les Ponts-de-Cé",
-  "count": 119,
+  "count": 120,
   "active": true,
   "short": "weecars-angers"
  },
@@ -66,7 +66,7 @@
   "path": "garage/auto-negoce-bordeaux-33-artigues-pres-bordeaux",
   "name": "WeeCars Bordeaux Est",
   "city": "Artigues-Près-Bordeaux",
-  "count": 92,
+  "count": 93,
   "active": true,
   "short": "weecars-bordeaux-est"
  },
@@ -90,7 +90,7 @@
   "path": "garage/ewigo-venerque",
   "name": "Ewigo Venerque",
   "city": "Venerque",
-  "count": 63,
+  "count": 62,
   "active": true,
   "short": "ewigo-venerque"
  }
