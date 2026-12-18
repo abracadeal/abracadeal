@@ -3702,3 +3702,11 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
   - Si ça passe : continuer jusqu'à 3 posts maximum ce passage-là (≥ 6 min d'écart), en évitant les 2 groupes où le message est apparu (125386294832232 et 494798629662202).
   - Si le même message réapparaît : arrêt immédiat, rien d'autre, et le noter (la limite est alors sur le profil, pas sur le groupe).
 - Vérifié 17/12 21h (publications en attente, lecture seule) : 0 en attente dans les 2 groupes où le message est apparu (125386294832232, 494798629662202) ni dans 1124610752037533, 1660405754835887, 182043393749949, 1823359754880403 ; 1 en attente dans Moto Avendre (1401822503641538) et 1 dans Vente des motos d'occasion (5419628704764156) → ne pas y reposter tant qu'elles ne sont pas validées.
+
+## 18/12/2026 matin — Claude : groupes Facebook (passage de 10h30 ARRÊTÉ : limite anti-spam sur le PROFIL, 0 post publié)
+- Consigne d'Anthony du 17/12 20h52 appliquée : un seul essai, Golf 8 1.5 TSI 116 Life Plus 2024 (WeeCars Poitiers, La Crèche, 0f68ec4b), dans un groupe texte+lien validé et différent des 2 groupes où le message était apparu.
+- « VENTE VÉHICULES D'OCCASION (FRANCE) » (526885126157158) écarté avant l'essai : bandeau « En attente d'approbation de l'admin — 1 publication » (sans doute un de nos anciens posts) → pas de nouveau post par-dessus.
+- Essai fait vers 10h35 dans « Vente de véhicules d'occasion en France » (1823359754880403, 95,4 K) sur le profil « Abraca Deal » : aperçu photo OK (Golf + titre/prix), au clic sur Publier même message que les 16 et 17/12 : « Nous limitons le nombre de fois que vous pouvez publier, commenter ou faire autre chose dans un laps de temps donné […] Vous pouvez réessayer plus tard. »
+- Conclusion : la limite est sur le profil, pas sur un groupe (3e groupe différent, environ 40 h après le 1er blocage). Arrêt immédiat : rien retenté, aucun autre groupe, brouillon fermé, « Donner votre avis » non utilisé.
+- Ids postés : aucun. Groupes utilisés aujourd'hui : aucun.
+- Recommandation : suspendre les passages « groupes Facebook » (matin et soir) plusieurs jours (au moins jusqu'au 21-22/12), sans aucune action de publication ni adhésion à des groupes depuis le profil, puis reprendre par 1 seul post. Le passage de ce soir ne devrait pas réessayer. Décision à prendre par Anthony.
