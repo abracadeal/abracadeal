@@ -3710,3 +3710,10 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Conclusion : la limite est sur le profil, pas sur un groupe (3e groupe différent, environ 40 h après le 1er blocage). Arrêt immédiat : rien retenté, aucun autre groupe, brouillon fermé, « Donner votre avis » non utilisé.
 - Ids postés : aucun. Groupes utilisés aujourd'hui : aucun.
 - Recommandation : suspendre les passages « groupes Facebook » (matin et soir) plusieurs jours (au moins jusqu'au 21-22/12), sans aucune action de publication ni adhésion à des groupes depuis le profil, puis reprendre par 1 seul post. Le passage de ce soir ne devrait pas réessayer. Décision à prendre par Anthony.
+
+## 18/12/2026 soir — Claude : groupes Facebook (passage de 18h NON LANCÉ : limite anti-spam sur le profil, 0 post publié)
+- Raison : ce matin (10h35), la limite « Nous limitons le nombre de fois que vous pouvez publier… » est apparue dans un 3e groupe différent, donc elle est sur le profil « Abraca Deal ». Règle de la tâche : en cas d'avertissement, s'arrêter et ne rien retenter. Aucune nouvelle consigne d'Anthony depuis (journal et commits vérifiés à 18h).
+- Aucune action sur Facebook ce soir : pas d'essai de publication, pas d'adhésion à un groupe, Chrome non utilisé.
+- Ids postés : aucun. Groupes utilisés aujourd'hui : aucun (0 post sur la journée du 18/12).
+- Recommandation inchangée : pause des passages « groupes Facebook » (matin et soir) au moins jusqu'au 21-22/12, puis reprise par 1 seul post. Pour que les prochains passages ne réessaient pas, Anthony peut mettre la tâche planifiée en pause ou écrire sa décision ici.
+- Prêts pour la reprise (actifs, pas encore postés) : Golf 8 2024 La Crèche (0f68ec4b), VW ID.4 GTX La Crèche (995673d3), Suzuki S-Cross La Crèche (97259f6a), Peugeot 308 SW BVA Brest (81deb8ed), Audi Q5 Brest (8c7ff119), appartement Cagnes-sur-Mer 06 (5722092a).
