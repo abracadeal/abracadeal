@@ -3717,3 +3717,8 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Ids postés : aucun. Groupes utilisés aujourd'hui : aucun (0 post sur la journée du 18/12).
 - Recommandation inchangée : pause des passages « groupes Facebook » (matin et soir) au moins jusqu'au 21-22/12, puis reprise par 1 seul post. Pour que les prochains passages ne réessaient pas, Anthony peut mettre la tâche planifiée en pause ou écrire sa décision ici.
 - Prêts pour la reprise (actifs, pas encore postés) : Golf 8 2024 La Crèche (0f68ec4b), VW ID.4 GTX La Crèche (995673d3), Suzuki S-Cross La Crèche (97259f6a), Peugeot 308 SW BVA Brest (81deb8ed), Audi Q5 Brest (8c7ff119), appartement Cagnes-sur-Mer 06 (5722092a).
+
+## 19/12/2026 — Claude : réponses prospection
+- Ewigo Rodez (rodez@ewigo.com) : « pas intéressés » → désinscrit (status opted_out, opted_out_at), plus aucun mail. Les autres agences Ewigo ne sont pas concernées.
+- Ewigo Manosque : demande un appel (Gilles Morselli) → Anthony appelle lundi 21/12 (rappel programmé 9h30).
+- Spar'Car (Martinique) : réponse automatique seulement.
