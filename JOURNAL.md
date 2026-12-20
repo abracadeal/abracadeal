@@ -3722,3 +3722,8 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Ewigo Rodez (rodez@ewigo.com) : « pas intéressés » → désinscrit (status opted_out, opted_out_at), plus aucun mail. Les autres agences Ewigo ne sont pas concernées.
 - Ewigo Manosque : demande un appel (Gilles Morselli) → Anthony appelle lundi 21/12 (rappel programmé 9h30).
 - Spar'Car (Martinique) : réponse automatique seulement.
+
+## 20/12/2026 — Claude : abracadeal.com (mail OVH « échec certificat SSL »)
+- DNS abracadeal.com : @ et www en A 213.186.33.5 = redirection OVH (http seulement) vers https://abracadeal.fr → en https (Chrome) : page d'erreur. Mails @abracadeal.com OK (MX/DKIM/SPF OVH), ne pas toucher.
+- Hébergement abracar.cluster129 : multisite abracadeal.com (SSL demandé) + www.abracadeal.com, dossier www, rien d'utile → OVH échoue à créer le certificat et envoie des alertes. Tentative de couper le SSL du multisite via l'API du manager : acceptée (200) mais sans effet.
+- Solution prévue : petit dépôt GitHub Pages « abracadeal-com » (CNAME abracadeal.com, page qui renvoie vers abracadeal.fr + même chemin), puis DNS @ → IP GitHub, www → CNAME abracadeal.github.io, suppression des 2 redirections OVH, retrait des 2 multisites .com de l'hébergement abracar. Bloqué : création du dépôt refusée par la sécurité de session → Anthony doit le créer (github.com/new, nom abracadeal-com, public), ensuite add_repo.
