@@ -11,7 +11,7 @@
   "path": "garage/signature-motors-group-weecars-les-ponts-de-ce",
   "name": "WeeCars Angers",
   "city": "Les Ponts-de-Cé",
-  "count": 125,
+  "count": 122,
   "active": true,
   "short": "weecars-angers"
  },
@@ -74,7 +74,7 @@
   "path": "immo/cabinet-merengone-et-associes-gubernatis-immobilier-nice",
   "name": "Cabinet Merengone et Associés (Gubernatis Immobilier)",
   "city": "Nice",
-  "count": 80,
+  "count": 79,
   "active": true,
   "short": "gubernatis-immobilier"
  },
@@ -82,7 +82,7 @@
   "path": "garage/weecars-brest-brest",
   "name": "WeeCars Brest",
   "city": "Brest",
-  "count": 133,
+  "count": 134,
   "active": true,
   "short": "weecars-brest"
  },
