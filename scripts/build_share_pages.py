@@ -1061,6 +1061,48 @@ def hub_faq(h1, items):
             + "".join(f"<h3>{e(q)}</h3><p>{e(a)}</p>" for q, a in qa) + "</section>"
             + ld_script(ld))
 
+
+def hub_guide_facts(h1, items):
+    """21/12/2026 (SEO/AdSense) : bloc « En bref » propre à chaque page (chiffres réels des annonces) + guides utiles, pour que chaque page ville/rubrique ait un contenu unique et utile."""
+    e = lambda s: html.escape(str(s), quote=True)
+    ls = [it["listing"] for it in items]
+    cats = {l.get("category") for l in ls}
+    veh = [l for l in ls if l.get("vehicle_make")]
+    parts = []
+    if len(veh) >= 3 and len(veh) >= len(ls) * 0.6:
+        from collections import Counter
+        mk = Counter((lambda m: m.upper() if m.lower() in ("bmw", "ds", "mg", "byd", "vw", "gmc") else m.title())(str(l.get("vehicle_make")).strip()) for l in veh if l.get("vehicle_make")).most_common(5)
+        fu = Counter(str(l.get("fuel") or "").strip().lower() for l in veh if l.get("fuel")).most_common(4)
+        yrs = sorted(int(l["vehicle_year"]) for l in veh if str(l.get("vehicle_year") or "").isdigit() and 1950 < int(l["vehicle_year"]) < 2100)
+        kms = sorted(int(float(l["mileage"])) for l in veh if l.get("mileage") not in (None, "") and str(l.get("mileage")).replace(".", "", 1).isdigit())
+        auto = sum(1 for l in veh if "auto" in str(l.get("transmission") or "").lower())
+        pro = sum(1 for l in ls if l.get("seller_type") == "professionnel")
+        li = []
+        if mk:
+            li.append("Marques les plus présentes : " + ", ".join(f"{m} ({n})" for m, n in mk) + ".")
+        if fu:
+            li.append("Énergies : " + ", ".join(f"{f} ({n})" for f, n in fu) + ".")
+        if len(yrs) >= 3:
+            li.append(f"Années : de {yrs[0]} à {yrs[-1]} (année médiane {yrs[len(yrs)//2]}).")
+        if len(kms) >= 3:
+            li.append(f"Kilométrage médian : {kms[len(kms)//2]:,} km".replace(",", " ") + f" ; {sum(1 for k in kms if k <= 50000)} véhicule(s) à moins de 50 000 km.")
+        if auto:
+            li.append(f"{auto} véhicule(s) en boîte automatique.")
+        li.append(f"{pro} annonce(s) de professionnels vérifiés (SIRET) et {len(ls) - pro} de particuliers.")
+        parts.append('<section class="card"><h2>En bref</h2><ul>' + "".join(f"<li>{e(x)}</li>" for x in li) + "</ul></section>")
+        guides = [("Acheter une voiture d’occasion : les 10 points à vérifier", "/conseils/acheter-voiture-occasion.html"),
+                  ("Vos garanties quand vous achetez chez un garage", "/conseils/garantie-voiture-occasion-garage.html"),
+                  ("Vendre sa voiture à un particulier : papiers et démarches", "/conseils/vendre-voiture-particulier.html"),
+                  ("Repérer les arnaques et payer sans risque", "/conseils/eviter-arnaques-petites-annonces.html")]
+    elif "immobilier" in cats and len(cats) == 1:
+        guides = [("Vendre un logement : les diagnostics obligatoires", "/conseils/diagnostics-vente-immobiliere.html"),
+                  ("Repérer les arnaques et payer sans risque", "/conseils/eviter-arnaques-petites-annonces.html")]
+    else:
+        guides = [("Repérer les arnaques et payer sans risque", "/conseils/eviter-arnaques-petites-annonces.html"),
+                  ("Tous nos conseils pour acheter et vendre", "/conseils/")]
+    parts.append('<section class="card"><h2>Nos conseils</h2><ul class="links">' + "".join(f'<li><a href="{u}">{e(n)}</a></li>' for n, u in guides) + "</ul></section>")
+    return "\n".join(parts)
+
 def hub_page(title, h1, intro, desc, url, crumbs, items, links_title, links, redirect=None):
     e = lambda s: html.escape(str(s), quote=True)
     robots = "index,follow" if items else "noindex,follow"
@@ -1078,6 +1120,7 @@ def hub_page(title, h1, intro, desc, url, crumbs, items, links_title, links, red
         body.append('<p class="card">Aucune annonce en ligne pour le moment dans cette rubrique. '
                     '<a href="/">Découvrir toutes les annonces sur Abracadeal</a> ou <a href="/">déposer une annonce</a>.</p>')
     if shown:
+        body.append(hub_guide_facts(h1, items))
         body.append(hub_faq(h1, items))
     if links:
         body.append(f'<section class="card"><h2>{e(links_title)}</h2><ul class="links">'
