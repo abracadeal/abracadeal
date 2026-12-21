@@ -419,7 +419,7 @@ def main():
         makes.setdefault(mk,{}).setdefault(md,[]).append(l)
     pages={}; specs={}; EXTRA={}; SEEN=google_seen(); STICKY=already_indexable(); ALERT={"":alert_cta(label="de voitures d’occasion")}
     # 21/11/2026 : lien vers le guide d'achat depuis l'accueil Auto
-    EXTRA[""]=('<h2>Conseils</h2><p><a href="/conseils/acheter-voiture-occasion.html">Acheter une voiture d’occasion : les 10 points à vérifier</a></p>',False)
+    EXTRA[""]=('<h2>Conseils</h2><ul><li><a href="/conseils/acheter-voiture-occasion.html">Acheter une voiture d’occasion : les 10 points à vérifier</a></li><li><a href="/conseils/garantie-voiture-occasion-garage.html">Voiture d’occasion chez un garage : vos garanties</a></li><li><a href="/conseils/vendre-voiture-particulier.html">Vendre sa voiture à un particulier : papiers et démarches</a></li><li><a href="/conseils/eviter-arnaques-petites-annonces.html">Repérer les arnaques et payer sans risque</a></li></ul>',False)
     make_links=[(m,f"/auto/{slug(m)}/") for m in sorted(makes)]
     root_desc="Voitures d’occasion publiées sur Abracadeal : parcourez les annonces par marque, modèle, énergie et budget, auprès de particuliers et de professionnels."
     specs[""]=("root",rows,"Voitures d'occasion par marque, modèle et budget | Abracadeal","Voitures d’occasion",root_desc,SITE+"/auto/",rows,make_links+[(v,f"/auto/{slug(k)}/") for k,v in FUELS.items() if k==slug(k)])
