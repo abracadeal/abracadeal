@@ -73,7 +73,7 @@
   "path": "immo/cabinet-merengone-et-associes-gubernatis-immobilier-nice",
   "name": "Cabinet Merengone et Associés (Gubernatis Immobilier)",
   "city": "Nice",
-  "count": 81,
+  "count": 83,
   "active": true,
   "short": "gubernatis-immobilier"
  },
@@ -81,7 +81,7 @@
   "path": "garage/weecars-brest-brest",
   "name": "WeeCars Brest",
   "city": "Brest",
-  "count": 131,
+  "count": 130,
   "active": true,
   "short": "weecars-brest"
  },
