@@ -19,7 +19,7 @@
   "path": "garage/amkmotors",
   "name": "AMK Motors",
   "city": "Lille",
-  "count": 18,
+  "count": 13,
   "active": true,
   "short": "amkmotors"
  },
@@ -73,7 +73,7 @@
   "path": "immo/cabinet-merengone-et-associes-gubernatis-immobilier-nice",
   "name": "Cabinet Merengone et Associés (Gubernatis Immobilier)",
   "city": "Nice",
-  "count": 83,
+  "count": 85,
   "active": true,
   "short": "gubernatis-immobilier"
  },
