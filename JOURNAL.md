@@ -3739,3 +3739,5 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Un seul essai (Golf 8 La Crèche 0f68ec4b) dans « Vente de véhicules d'occasion en France » (1823359754880403, aucune publication en attente) : même message « Nous limitons le nombre de fois que vous pouvez publier… » au clic sur Publier. Brouillon fermé, rien retenté, aucun autre groupe, aucune adhésion.
 - Les 2 tâches « groupes Facebook » restent en pause. La limite dure depuis le 16/12 (6 jours) : le profil « Abraca Deal » est probablement repéré comme publiant des liens en série.
 - Pistes : laisser le profil au repos ~2 semaines (aucune action de publication) ; miser sur la Page Abracadeal (posts quotidiens via l'accès officiel Meta, inchangés) ; inviter les garages partenaires à partager eux-mêmes leurs annonces Abracadeal.
+
+## 22/12/2026 — Ewigo Caen Est (Anthony Touffet) : refus (« le nom du site ne donne pas envie, le commerce n'est pas un tour de magie ») → désinscrit (opted_out). 2e refus Ewigo après Rodez ; Manosque positif (appel en attente).
