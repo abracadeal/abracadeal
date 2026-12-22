@@ -3734,3 +3734,8 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Pages villes/rubriques (build_share_pages.py, hub_guide_facts) : bloc « En bref » avec chiffres réels (marques, énergies, années, km médian, boîtes auto, pros/particuliers) + bloc « Nos conseils » adapté (auto / immo / autres) → contenu propre à chaque page. Build OK, vérifié sur /annonces/voitures-occasion/la-creche/.
 - Search Console : indexation demandée pour /conseils/ et les 4 nouveaux guides.
 - Suite prévue : guides par usage (première voiture, voiture électrique d'occasion, utilitaire pour artisan), textes des pages marques/modèles /auto/, puis nouvel examen AdSense dans 3-4 semaines.
+
+## 22/12/2026 10h — Claude : essai de reprise groupes Facebook → TOUJOURS LIMITÉ
+- Un seul essai (Golf 8 La Crèche 0f68ec4b) dans « Vente de véhicules d'occasion en France » (1823359754880403, aucune publication en attente) : même message « Nous limitons le nombre de fois que vous pouvez publier… » au clic sur Publier. Brouillon fermé, rien retenté, aucun autre groupe, aucune adhésion.
+- Les 2 tâches « groupes Facebook » restent en pause. La limite dure depuis le 16/12 (6 jours) : le profil « Abraca Deal » est probablement repéré comme publiant des liens en série.
+- Pistes : laisser le profil au repos ~2 semaines (aucune action de publication) ; miser sur la Page Abracadeal (posts quotidiens via l'accès officiel Meta, inchangés) ; inviter les garages partenaires à partager eux-mêmes leurs annonces Abracadeal.
