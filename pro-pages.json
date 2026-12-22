@@ -27,7 +27,7 @@
   "path": "garage/weecars-poitiers",
   "name": "WeeCars Poitiers",
   "city": "La Crèche",
-  "count": 85,
+  "count": 87,
   "active": true,
   "short": "weecars-poitiers"
  },
@@ -35,9 +35,8 @@
   "path": "garage/elite-prestige-services-cannes",
   "name": "Elite Prestige Services",
   "city": "Cannes",
-  "count": 1,
-  "active": true,
-  "short": "elite-prestige-services"
+  "count": 0,
+  "active": false
  },
  "90c40fb7-ae19-4a67-9451-9aec4a3e4ac8": {
   "path": "immo/sophie-folley-immobilier-salies-de-bearn",
