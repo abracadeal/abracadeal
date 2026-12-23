@@ -30,3 +30,25 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check); else check();
   } catch (_) {}
 })();
+
+/* 23/12/2026 (Anthony) — bandeau « Bonnes fêtes de fin d'année », affiché jusqu'au 3 janvier 2027 inclus, refermable (mémorisé par visiteur). */
+(function () {
+  try {
+    if (Date.now() > Date.parse('2027-01-04T00:00:00+01:00')) return;
+    var K = 'abraca_fetes_2026_ferme';
+    try { if (localStorage.getItem(K)) return; } catch (_) {}
+    function show() {
+      if (document.getElementById('abraca-fetes-banner')) return;
+      var b = document.createElement('div');
+      b.id = 'abraca-fetes-banner';
+      b.setAttribute('role', 'note');
+      b.style.cssText = 'position:relative;z-index:9998;background:linear-gradient(90deg,#2a0f3a,#4b1f63,#2a0f3a);color:#f6e2a8;' +
+        'padding:10px 44px 10px 16px;font:600 14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;border-bottom:1px solid #c9a24a';
+      b.innerHTML = '✨🎄 Toute l’équipe Abracadeal vous souhaite de belles fêtes de fin d’année ! 🎄✨' +
+        '<button type="button" aria-label="Fermer" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#f6e2a8;font-size:20px;line-height:1;cursor:pointer;padding:4px 8px">×</button>';
+      b.querySelector('button').onclick = function () { b.remove(); try { localStorage.setItem(K, '1'); } catch (_) {} };
+      document.body.insertBefore(b, document.body.firstChild);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+  } catch (_) {}
+})();
