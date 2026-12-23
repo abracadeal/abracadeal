@@ -270,3 +270,4 @@ annonces/immobilier/marseille
 annonces/voitures-occasion/marseille
 annonces/immobilier/cannes
 annonces/voitures-occasion/cannes
+auto/jeep
