@@ -65,7 +65,7 @@
   "path": "garage/auto-negoce-bordeaux-33-artigues-pres-bordeaux",
   "name": "WeeCars Bordeaux Est",
   "city": "Artigues-Près-Bordeaux",
-  "count": 95,
+  "count": 96,
   "active": true,
   "short": "weecars-bordeaux-est"
  },
@@ -81,7 +81,7 @@
   "path": "garage/weecars-brest-brest",
   "name": "WeeCars Brest",
   "city": "Brest",
-  "count": 131,
+  "count": 132,
   "active": true,
   "short": "weecars-brest"
  },
