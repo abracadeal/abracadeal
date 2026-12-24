@@ -271,3 +271,4 @@ annonces/voitures-occasion/marseille
 annonces/immobilier/cannes
 annonces/voitures-occasion/cannes
 auto/jeep
+annonces/appartements-a-vendre/cap-d-ail
