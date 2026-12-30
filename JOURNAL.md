@@ -3741,3 +3741,8 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Pistes : laisser le profil au repos ~2 semaines (aucune action de publication) ; miser sur la Page Abracadeal (posts quotidiens via l'accès officiel Meta, inchangés) ; inviter les garages partenaires à partager eux-mêmes leurs annonces Abracadeal.
 
 ## 22/12/2026 — Ewigo Caen Est (Anthony Touffet) : refus (« le nom du site ne donne pas envie, le commerce n'est pas un tour de magie ») → désinscrit (opted_out). 2e refus Ewigo après Rodez ; Manosque positif (appel en attente).
+
+## 30/12/2026 — Claude : visibilité (Anthony : « pas assez de vues »)
+- Constat : ~8 visiteurs/jour depuis le blocage Facebook. Search Console 28 j : 4,47 k impressions, 15 clics, position moyenne 38. Requêtes proches : « 508 sw occasion angers » (8e), « weecars poitiers » (11,7), « golf occasion » (17,7) ; gros volumes loin : « voiture occasion 10000 euros » (281 imp., 36,6), « 12000 euros » (246 imp., 41).
+- Fait : pages budget 12 000 € et 15 000 € créées ; titres budget « à moins de X € : N annonces » ; descriptions avec marques réelles ; repères + FAQ + conseils sur les pages budget ; noms en casse normale (Volkswagen Golf). Build OK. Indexation demandée (12k, 15k, 10k).
+- Anthony ne croit pas au partage par les pros (« ils nous aideront pas ») → idée abandonnée. Option pub payante (5 €/j Meta local) proposée, non lancée.
