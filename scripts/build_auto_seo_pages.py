@@ -12,7 +12,7 @@ SUPABASE_KEY="sb_publishable_lUCkpzyw0kQCs9AWraNjzw_2CoT0JeF"
 BASE=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..")
 ROOT=os.path.join(BASE,"auto")
 SITEMAP=os.path.join(BASE,"sitemap-auto.xml")
-BUDGETS=[(5000,"moins-de-5000-euros"),(10000,"moins-de-10000-euros"),(20000,"moins-de-20000-euros")]
+BUDGETS=[(5000,"moins-de-5000-euros"),(10000,"moins-de-10000-euros"),(12000,"moins-de-12000-euros"),(15000,"moins-de-15000-euros"),(20000,"moins-de-20000-euros")]  # 30/12/2026 : 12 000 et 15 000 € (requêtes Google « voiture occasion 12000 euros »)
 FUELS={"diesel":"Diesel","essence":"Essence","electrique":"Électrique","électrique":"Électrique","hybride":"Hybride","hybride rechargeable":"Hybride rechargeable"}
 
 def slug(s):
@@ -123,6 +123,8 @@ MAKE_GUIDES={
  "hybride":"L’hybride (simple ou rechargeable) réduit la consommation en ville. Une hybride rechargeable n’est vraiment économique que si on la recharge souvent ; vérifiez la garantie de la batterie.",
  "moins-de-5000-euros":"Sous 5 000 €, privilégiez une voiture simple et bien entretenue, avec un contrôle technique de moins de 6 mois, un carnet d’entretien suivi et un rapport Histovec gratuit.",
  "moins-de-10000-euros":"Entre 5 000 et 10 000 €, on trouve des citadines et compactes récentes bien entretenues. Comparez le kilométrage, l’historique d’entretien et la vignette Crit’Air.",
+ "moins-de-12000-euros":"Autour de 10 000 à 12 000 €, on trouve beaucoup de citadines et de compactes de 5 à 8 ans, souvent encore bien équipées. Comparez le kilométrage, les factures d’entretien et la date du prochain contrôle technique.",
+ "moins-de-15000-euros":"Jusqu’à 15 000 €, les compactes récentes et les petits SUV deviennent accessibles, parfois en boîte automatique. Chez un garage, la garantie légale de conformité de 2 ans s’applique : demandez aussi ce que couvre la garantie commerciale.",
  "moins-de-20000-euros":"Sous 20 000 €, l’offre est large : SUV compacts, familiales récentes, hybrides. Vérifiez si la garantie constructeur court encore et demandez les factures d’entretien.",
 }
 MODEL_GUIDES={
@@ -397,15 +399,19 @@ MOTO_MAKES={"bmw motorrad","ducati","harley davidson","harley-davidson","kawasak
 MIXED_MAKES={"honda","suzuki"}
 MIN_INDEX=3
 
+def _soft_caps(txt):
+    """30/12/2026 : « VOLKSWAGEN GOLF » → « Volkswagen Golf » à l'affichage (les sigles courts et les codes à chiffres restent : BMW, C3, X5, GTI)."""
+    return " ".join(w.capitalize() if (w.isalpha() and w.isupper() and len(w)>3) else w for w in str(txt or "").split())
+
 def nice_make(mk):
     k=re.sub(r"\s+"," ",str(mk or "").strip()).lower()
-    return NICE_MAKES.get(k) or str(mk or "").strip()
+    return NICE_MAKES.get(k) or _soft_caps(str(mk or "").strip())
 
 def full_name(mk,md):
     """21/11/2026 : « DS » + « Ds 7 Crossback » → « DS 7 Crossback » (pas « DS Ds 7 Crossback »). Affichage seulement, l'URL ne change pas."""
-    w=str(md or "").split()
+    w=_soft_caps(md).split()
     if w and w[0].lower()==str(mk).lower(): return " ".join([mk]+w[1:])
-    return f"{mk} {md}"
+    return f"{mk} {' '.join(w)}"
 
 def make_kind(mk):
     k=str(mk or "").strip().lower()
@@ -460,11 +466,19 @@ def main():
                 if float(x.get("price"))<=ceiling: sub.append(x)
             except: pass
         if sub:
-            label=f"Voitures d’occasion à moins de {ceiling:,} €".replace(","," ")
-            desc=f"Trouvez une voiture d’occasion à moins de {ceiling:,} € sur Abracadeal. Comparez les annonces disponibles par marque, modèle et ville.".replace(","," ")
-            ALERT[p]=alert_cta(prix=ceiling,label=f"à moins de {ceiling:,} €".replace(","," "))
-            specs[p]=("budget",sub,label+" | Abracadeal",label,desc,SITE+f"/auto/{p}/",sub,make_links)
-            if MAKE_GUIDES.get(p) and p not in EXTRA: EXTRA[p]=(f"<h2>Acheter à moins de {f'{ceiling:,}'.replace(',',' ')} € : à savoir</h2><p>{esc(MAKE_GUIDES[p])}</p>",False)
+            cs=f"{ceiling:,}".replace(","," ")
+            label=f"Voitures d’occasion à moins de {cs} €"
+            # 30/12/2026 (SEO) : nombre d'annonces et marques réelles dans le titre et la description (meilleur taux de clic que le texte générique)
+            topm=[m for m,_ in __import__("collections").Counter(nice_make(x.get("vehicle_make")) for x in sub if x.get("vehicle_make")).most_common(4)]
+            n=len(sub)
+            desc=(f"{n} voiture{'s' if n>1 else ''} d’occasion à moins de {cs} € sur Abracadeal"+(f" : {', '.join(topm)}…" if topm else "")+
+                  " Annonces de garages vérifiés et de particuliers, prix, kilométrage et ville affichés, contact direct.")
+            ALERT[p]=alert_cta(prix=ceiling,label=f"à moins de {cs} €")
+            specs[p]=("budget",sub,f"Voiture d'occasion à moins de {cs} € : {n} annonce{'s' if n>1 else ''} | Abracadeal",label,desc,SITE+f"/auto/{p}/",sub,make_links)
+            if p not in EXTRA:
+                g=MAKE_GUIDES.get(p,"")
+                EXTRA[p]=((f"<h2>Acheter à moins de {cs} € : à savoir</h2><p>{esc(g)}</p>" if g else "")+stats_html(sub)+faq_html(f"voiture d’occasion à moins de {cs} €",sub,g)+
+                          '<h2>Conseils</h2><ul><li><a href="/conseils/acheter-voiture-occasion.html">Les 10 points à vérifier avant d’acheter</a></li><li><a href="/conseils/garantie-voiture-occasion-garage.html">Vos garanties chez un garage</a></li></ul>',bool(g))
     # 25/11/2026 (SEO) : une page que Google montre déjà (data/google-seen-pages.txt) ne disparaît plus quand le modèle est vendu
     # (avant : page supprimée → erreur 404 → position perdue, ex. Opel Crossland 92 affichages, 6e sur « crossland occasion nantes »).
     # Elle reste en ligne avec : « aucune en vente en ce moment », les repères, d'autres voitures proches et « Prévenez-moi ».
