@@ -42,7 +42,7 @@
   "path": "immo/sophie-folley-immobilier-salies-de-bearn",
   "name": "Sophie Folley Immobilier",
   "city": "Salies-de-Béarn",
-  "count": 81,
+  "count": 76,
   "active": true,
   "short": "sophie-folley-immobilier"
  },
@@ -65,7 +65,7 @@
   "path": "garage/auto-negoce-bordeaux-33-artigues-pres-bordeaux",
   "name": "WeeCars Bordeaux Est",
   "city": "Artigues-Près-Bordeaux",
-  "count": 99,
+  "count": 97,
   "active": true,
   "short": "weecars-bordeaux-est"
  },
