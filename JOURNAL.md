@@ -3746,3 +3746,7 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 - Constat : ~8 visiteurs/jour depuis le blocage Facebook. Search Console 28 j : 4,47 k impressions, 15 clics, position moyenne 38. Requêtes proches : « 508 sw occasion angers » (8e), « weecars poitiers » (11,7), « golf occasion » (17,7) ; gros volumes loin : « voiture occasion 10000 euros » (281 imp., 36,6), « 12000 euros » (246 imp., 41).
 - Fait : pages budget 12 000 € et 15 000 € créées ; titres budget « à moins de X € : N annonces » ; descriptions avec marques réelles ; repères + FAQ + conseils sur les pages budget ; noms en casse normale (Volkswagen Golf). Build OK. Indexation demandée (12k, 15k, 10k).
 - Anthony ne croit pas au partage par les pros (« ils nous aideront pas ») → idée abandonnée. Option pub payante (5 €/j Meta local) proposée, non lancée.
+
+## 30/12/2026 (Claude) — 2 nouveaux guides
+- /conseils/voiture-electrique-occasion.html (SoH, certificat batterie, garantie souvent 8 ans/160 000 km et seuil 70 %, autonomie, recharge) et /conseils/utilitaire-occasion-professionnel.html (volume/charge utile, permis B 3,5 t, usure, TVA récupérable sur utilitaire si vendeur facture la TVA, garanties entre pros).
+- Ajoutés au hub /conseils/, à sitemap-pages.xml et aux liens Conseils de /auto/. Indexation demandée dans Search Console.
