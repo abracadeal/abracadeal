@@ -272,3 +272,8 @@ annonces/immobilier/cannes
 annonces/voitures-occasion/cannes
 auto/jeep
 annonces/appartements-a-vendre/cap-d-ail
+auto/abarth/500
+auto/ford
+auto/mini/cooper
+auto/moins-de-12000-euros
+auto/moins-de-15000-euros

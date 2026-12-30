@@ -65,7 +65,7 @@
   "path": "garage/auto-negoce-bordeaux-33-artigues-pres-bordeaux",
   "name": "WeeCars Bordeaux Est",
   "city": "Artigues-Près-Bordeaux",
-  "count": 97,
+  "count": 98,
   "active": true,
   "short": "weecars-bordeaux-est"
  },
@@ -73,7 +73,7 @@
   "path": "immo/cabinet-merengone-et-associes-gubernatis-immobilier-nice",
   "name": "Cabinet Merengone et Associés (Gubernatis Immobilier)",
   "city": "Nice",
-  "count": 85,
+  "count": 84,
   "active": true,
   "short": "gubernatis-immobilier"
  },
