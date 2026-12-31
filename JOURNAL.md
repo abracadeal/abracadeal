@@ -3750,3 +3750,4 @@ Testé les 135 groupes du profil « Abraca Deal » : T = on peut poster texte + 
 ## 30/12/2026 (Claude) — 2 nouveaux guides
 - /conseils/voiture-electrique-occasion.html (SoH, certificat batterie, garantie souvent 8 ans/160 000 km et seuil 70 %, autonomie, recharge) et /conseils/utilitaire-occasion-professionnel.html (volume/charge utile, permis B 3,5 t, usure, TVA récupérable sur utilitaire si vendeur facture la TVA, garanties entre pros).
 - Ajoutés au hub /conseils/, à sitemap-pages.xml et aux liens Conseils de /auto/. Indexation demandée dans Search Console.
+- 31/12 : 25 textes « à savoir » ajoutés aux pages modèles auto (MODEL_GUIDES : Qashqai, Juke, X-Trail, T-Roc, Touran, Caddy, California, ID.4, Yaris Cross, Corolla, Auris, Kadjar, Austral, Q5, X4/X5/X6, Mini Cooper, Vito, Classe S, Boxer, e-2008, Traveller, Panda, 500X). Build OK, pages en index,follow.
