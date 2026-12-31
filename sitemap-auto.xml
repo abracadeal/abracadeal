@@ -14,6 +14,7 @@
   <url><loc>https://abracadeal.fr/auto/audi/a6/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/audi/q2/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/audi/q3/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/audi/q5/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/audi/rs6-avant/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/audi/sq2/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/bmw/</loc><lastmod>2026-12-31</lastmod></url>
@@ -28,6 +29,9 @@
   <url><loc>https://abracadeal.fr/auto/bmw/serie-7/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/bmw/x1/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/bmw/x2/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/bmw/x4/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/bmw/x5/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/bmw/x6/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/bmw/z4/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/cadillac/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/chevrolet/</loc><lastmod>2026-12-30</lastmod></url>
@@ -62,6 +66,8 @@
   <url><loc>https://abracadeal.fr/auto/essence/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/fiat/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/fiat/500/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/fiat/500x/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/fiat/panda/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/ford/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/ford/b-max/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/ford/fiesta/</loc><lastmod>2026-12-30</lastmod></url>
@@ -100,15 +106,17 @@
   <url><loc>https://abracadeal.fr/auto/mercedes/classe-c/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/mercedes/classe-e/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/mercedes/classe-ml/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/mercedes/classe-s/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/mercedes/classe-v/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/mercedes/gla/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/mercedes/glb/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/mercedes/glc/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/mercedes/marco-polo/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/mercedes/vito/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/mg-motor/mg3/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/mini/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/mini/clubman/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://abracadeal.fr/auto/mini/cooper/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/mini/cooper/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/mini/countryman/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/mini/mini/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/mini/one/</loc><lastmod>2026-12-30</lastmod></url>
@@ -121,8 +129,11 @@
   <url><loc>https://abracadeal.fr/auto/moins-de-5000-euros/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/nissan/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/nissan/gt-r/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/nissan/juke/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/nissan/navara/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/nissan/nv300/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/nissan/qashqai/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/nissan/x-trail/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/opel/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/opel/astra/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/opel/corsa/</loc><lastmod>2026-12-30</lastmod></url>
@@ -139,7 +150,10 @@
   <url><loc>https://abracadeal.fr/auto/peugeot/308/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/peugeot/5008/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/peugeot/508/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/peugeot/boxer/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/peugeot/e-2008/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/peugeot/expert/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/peugeot/traveller/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/porsche/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/porsche/911/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/porsche/boxster/</loc><lastmod>2026-12-30</lastmod></url>
@@ -147,9 +161,10 @@
   <url><loc>https://abracadeal.fr/auto/porsche/panamera/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/renault/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/renault/arkana/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/renault/austral/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/renault/captur/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/renault/clio/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://abracadeal.fr/auto/renault/kadjar/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/renault/kadjar/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/renault/kangoo/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/renault/megane/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/renault/rafale/</loc><lastmod>2026-12-30</lastmod></url>
@@ -170,21 +185,26 @@
   <url><loc>https://abracadeal.fr/auto/tesla/model-3/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/tesla/model-y/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/toyota/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/toyota/auris/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/toyota/aygo/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/toyota/corolla/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/toyota/yaris/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/toyota/yaris-cross/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/volkswagen/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://abracadeal.fr/auto/volkswagen/caddy/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://abracadeal.fr/auto/volkswagen/california/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/volkswagen/caddy/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/volkswagen/california/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/volkswagen/combi/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/volkswagen/golf/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/volkswagen/golf-plus/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/volkswagen/id-4/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/volkswagen/nouvelle-coccinelle/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/volkswagen/passat/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/volkswagen/polo/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/volkswagen/t-cross/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://abracadeal.fr/auto/volkswagen/t-roc/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/volkswagen/t-roc/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/volkswagen/tiguan/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/volkswagen/tiguan-allspace/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://abracadeal.fr/auto/volkswagen/touran/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/volkswagen/transporter/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/volvo/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://abracadeal.fr/auto/volvo/xc40/</loc><lastmod>2026-12-28</lastmod></url>
